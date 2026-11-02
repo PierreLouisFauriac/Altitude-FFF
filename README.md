@@ -1,6 +1,6 @@
 # Altitude-FFF
 Les fichiers de référence se trouvent dans le dépôt "main".
-Réaliser 
+Déposer un Commit par "copier-coller" dans le script concerné (voir plus bas) après modification.
 
 ## Données dispo
 Fichiers Csv
