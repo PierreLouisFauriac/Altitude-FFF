@@ -1,19 +1,19 @@
 # Altitude-FFF
 Les fichiers de référence se trouvent dans le dépôt "main".
 Déposer un Commit par "copier-coller" dans le script concerné (voir plus bas) après modification.
-
-## Données dispo
+## Données
 Fichiers Csv
 
-## Script_complet
+## Scripts
+#### Script_complet
 Script entier fonctionnel
 
-## Packages_formatage
+#### Packages_formatage
 Liste exhaustive des packages utilisées et lignes de formatage des données
 
-## Analyses_descriptives
+#### Analyses_descriptives
 Script d'analyses descriptives préliminaires
 
-## Analyses_multivar
+#### Analyses_multivar
 Script d'analyses multivariées pour traiter la probélmatique
 
