@@ -1,6 +1,12 @@
-# Altitude-FFF
+# Altitude-FFF : projet EXADIM, à rendre le 30 novembre sur Moodle.
+## Consignes 
+Cf. le Drive https://drive.google.com/drive/folders/17XAw5tZlTRN7mzbwCQZCOSC3mmtdD3TX?usp=sharing
+
 Les fichiers de référence se trouvent dans le dépôt "main".
 Déposer un Commit par "copier-coller" dans le script concerné (voir plus bas) après modification.
+
+En tête de script, utiliser la nomenclature d'objets proposée dans le script "Packages_formatage". Voir plus bas.
+
 ## Données
 Fichiers Csv
 
@@ -9,7 +15,8 @@ Fichiers Csv
 Script entier fonctionnel
 
 #### Packages_formatage
-Liste exhaustive des packages utilisées et lignes de formatage des données
+- Tableaux et jeux de données formatés pour l'analyse
+- Liste exhaustive des packages utilisées
 
 #### Analyses_descriptives
 Script d'analyses descriptives préliminaires
