@@ -20,11 +20,11 @@ Script entier fonctionnel
 
 #### Analyses_descriptives
 Script d'analyses descriptives préliminaires.
-~~~~ Espèces
+ Espèces :
 - Richesses spécifiques
 - Classement des espèces abondantes
 
-~~~~ Environnement
+Environnement :
 à faire...
 
 #### Analyses_multivar
