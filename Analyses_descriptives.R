@@ -1,0 +1,229 @@
+########## Packages utilisés ################################################
+
+library("ggplot2")
+library("dplyr")
+
+########## Analyses préliminaires ###########################################
+
+
+### noms des objets, rappel :
+# bourdons = tableau complète : ID, infos envir, infos espèces
+# bourdons.env = extration des informations envir : ID, enviro
+# bourdons.sp = extraction des informations espèces : ID, espèces
+# IDEM pour criquets, criquets.env, criquet.sp
+# IDEM pour bourdons, bourdons.env, bourdons.sp
+
+#Attribution des valeurs ID comme noms de lignes
+rownames(oiseaux)= oiseaux$ID
+rownames(oiseaux.env)= oiseaux.env$ID
+rownames(oiseaux.sp)= oiseaux.sp$ID
+
+oiseaux2 = oiseaux[,-1]
+oiseaux.env2 = oiseaux.env[,-1]
+oiseaux.sp2 = oiseaux.sp[,-1]
+
+rownames(criquets)= criquets$ID
+rownames(criquets.env)= criquets.env$ID
+rownames(criquets.sp)= criquets.sp$ID
+
+criquets2 = criquets[,-1]
+criquets.env2 = criquets.env[,-1]
+criquets.sp2 = criquets.sp[,-1]
+
+rownames(bourdons)= bourdons$ID
+rownames(bourdons.env)= bourdons.env$ID
+rownames(bourdons.sp)= bourdons.sp$ID
+
+bourdons2 = bourdons[,-1]
+bourdons.env2 = bourdons.env[,-1]
+bourdons.sp2 = bourdons.sp[,-1]
+
+########### Exploration des données Espèces ##########
+
+# richesse spécifique (S)
+S.criquets = rowSums(criquets.sp > 0, na.rm = TRUE) #compte le nombre d'espèces par ligne
+S.bourdons = rowSums(bourdons.sp > 0, na.rm = TRUE)
+S.oiseaux = rowSums(oiseaux.sp > 0, na.rm = TRUE)
+
+summary(S.criquets)
+summary(S.bourdons)
+summary(S.oiseaux)
+
+
+# Répartition de la richesse spécifique par site (Graphique)
+# hist(S.criquets) #version R base (simple)
+# hist(S.bourdons)
+# hist(S.oiseaux)
+
+
+#criquets
+ggplot() +
+  geom_histogram(
+    aes(x = S.criquets),
+    binwidth = 1,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Distribution de la richesse spécifique (Criquets)",
+    x = "Richesse spécifique",
+    y = "Nombre de sites"
+  )
+
+#Bourdons
+ggplot() +
+  geom_histogram(
+    aes(x = S.bourdons),
+    binwidth = 1,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Distribution de la richesse spécifique (Bourdons)",
+    x = "Richesse spécifique",
+    y = "Nombre de sites"
+  )
+
+#Oiseaux
+ggplot() +
+  geom_histogram(
+    aes(x = S.oiseaux),
+    binwidth = 1,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Distribution de la richesse spécifique (Oiseaux)",
+    x = "Richesse spécifique",
+    y = "Nombre de sites"
+  )
+
+# Diagramme d'abondance cumulée décroissante par espèces
+
+# Calcule de l'abondance cumulée et de la fréquence par taxons (bourdons, criquets, bourdons)
+
+    ### construction des dataframes de communautés ###
+names.bourdons <- colnames(bourdons.sp2)
+abundance.bourdons <- colSums(bourdons.sp2, na.rm = TRUE)
+frequency.bourdons <- colSums(bourdons.sp2 > 0, na.rm = TRUE)/2346 #occurence divisée par nombre de sites.
+
+abfreq.bourdons <- data.frame(
+  names = names.bourdons,
+  abundance = abundance.bourdons,
+  frequency = frequency.bourdons
+)
+
+names.criquets <- colnames(criquets.sp2)
+abundance.criquets <- colSums(criquets.sp2, na.rm = TRUE)
+frequency.criquets <- colSums(criquets.sp2 > 0, na.rm = TRUE)/189 #occurence divisée par nombre de sites.
+
+abfreq.criquets <- data.frame(
+  names = names.criquets,
+  abundance = abundance.criquets,
+  frequency = frequency.criquets
+)
+
+names.oiseaux <- colnames(oiseaux.sp2)
+abundance.oiseaux <- colSums(oiseaux.sp2, na.rm = TRUE)
+frequency.oiseaux <- colSums(oiseaux.sp2 > 0, na.rm = TRUE)/92 #occurence divisée par nombre de sites.
+
+abfreq.oiseaux <- data.frame(
+  names = names.oiseaux,
+  abundance = abundance.oiseaux,
+  frequency = frequency.oiseaux
+)
+    ### Graphiques d'abondances et de fréquences par communautés ###
+abfreq.oiseaux %>%
+  arrange(desc(abundance)) %>%
+  slice_head(n = 20) %>%
+  mutate(
+    frequency_pct = frequency * 100, #passage de fréquence en %
+    label = paste0(abundance, "  |  ",
+                   round(frequency_pct, 1), "%") #création du label
+  ) %>%
+  ggplot(aes(x = reorder(names, abundance),
+             y = abundance)) +
+  geom_col(fill = "steelblue") +
+  geom_text(
+    aes(label = label),
+    hjust = -0.1,
+    size = 3
+  ) +
+  coord_flip() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.20))) +
+  theme_minimal() +
+  labs(
+    x = NULL,
+    y = "Abondance cumulée (2346 relevés)",
+    title = "Abondance cumulée et fréquence d'occurence des 20 espèces de oiseaux les plus communes"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text = element_text(color = "black")
+  )
+
+
+abfreq.criquets %>%
+  arrange(desc(abundance)) %>%
+  slice_head(n = 20) %>%
+  mutate(
+    frequency_pct = frequency * 100,
+    label = paste0(abundance, "  |  ",
+                   round(frequency_pct, 1), "%")
+  ) %>%
+  ggplot(aes(x = reorder(names, abundance),
+             y = abundance)) +
+  geom_col(fill = "steelblue") +
+  geom_text(
+    aes(label = label),
+    hjust = -0.1,
+    size = 3
+  ) +
+  coord_flip() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.20))) +
+  theme_minimal() +
+  labs(
+    x = NULL,
+    y = "Abondance cumulée (189 relevés)",
+    title = "Abondance cumulée et fréquence d'occurence des 20 espèces de criquets les plus communes"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text = element_text(color = "black")
+  )
+
+abfreq.bourdons %>%
+  arrange(desc(abundance)) %>%
+  slice_head(n = 20) %>%
+  mutate(
+    frequency_pct = frequency * 100,
+    label = paste0(abundance, "  |  ",
+                   round(frequency_pct, 1), "%")
+  ) %>%
+  ggplot(aes(x = reorder(names, abundance),
+             y = abundance)) +
+  geom_col(fill = "steelblue") +
+  geom_text(
+    aes(label = label),
+    hjust = -0.1,
+    size = 3
+  ) +
+  coord_flip() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.20))) +
+  theme_minimal() +
+  labs(
+    x = NULL,
+    y = "Abondance cumulée (92 relevés)",
+    title = "Abondance cumulée et fréquence d'occurence des 20 espèces de bourdons les plus communes"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text = element_text(color = "black")
+  )
+
+
+# Exploration des données Environnementales ##########
+
