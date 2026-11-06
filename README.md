@@ -19,7 +19,13 @@ Script entier fonctionnel
 - Liste exhaustive des packages utilisées
 
 #### Analyses_descriptives
-Script d'analyses descriptives préliminaires
+Script d'analyses descriptives préliminaires.
+~~~~ Espèces
+- Richesses spécifiques
+- Classement des espèces abondantes
+
+~~~~ Environnement
+à faire...
 
 #### Analyses_multivar
 Script d'analyses multivariées pour traiter la probélmatique
