@@ -327,7 +327,7 @@ ggplot() +
 
 ggplot() +
   geom_histogram(
-    aes(x = bourdons.env2$Elevation),
+    aes(x = bourdons.env2$elevation),
     binwidth = 100,
     fill = "darkseagreen3",
     color = "black"
