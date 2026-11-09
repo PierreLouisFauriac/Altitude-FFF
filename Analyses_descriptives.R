@@ -16,9 +16,9 @@ library("dplyr")
 ########### Exploration des données Espèces ##########
 
 # richesse spécifique (S)
-S.criquets = rowSums(criquets.sp > 0, na.rm = TRUE) #compte le nombre d'espèces par ligne
-S.bourdons = rowSums(bourdons.sp > 0, na.rm = TRUE)
-S.oiseaux = rowSums(oiseaux.sp > 0, na.rm = TRUE)
+S.criquets = rowSums(criquets.sp2 > 0, na.rm = TRUE) #compte le nombre d'espèces par ligne
+S.bourdons = rowSums(bourdons.sp2 > 0, na.rm = TRUE)
+S.oiseaux = rowSums(oiseaux.sp2 > 0, na.rm = TRUE)
 
 summary(S.criquets)
 summary(S.bourdons)
