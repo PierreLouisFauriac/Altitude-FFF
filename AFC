@@ -3,7 +3,7 @@ library(ade4)
 library(factoextra)
 
 ###AFC - Bourdons
-
+bourdons.sp3 <- bourdons.sp2[!(rownames(bourdons.sp2) %in% c("82", "92")), ]
 afc.bourd<-dudi.coa(bourdons.sp2,scannf = F, nf = 3)
 
 ##############################################################
@@ -36,7 +36,8 @@ fc3 <- fviz_screeplot(afc.bourd, addlabels = TRUE,
                       xlab = "Dimensions (= composantes)",
                       ylab = "% d'inertie expliquée")
 fc3
-
+bourdons.sp2["82", ]
+bourdons.sp2["92", ]
 ###AFC - Criquets
 afc.criq<-dudi.coa(criquets.sp2,scannf = F, nf = 3)
 
@@ -69,3 +70,4 @@ fc3 <- fviz_screeplot(afc.ois, addlabels = TRUE,
                       xlab = "Dimensions (= composantes)",
                       ylab = "% d'inertie expliquée")
 fc3
+oiseaux.sp2["2188", ]
