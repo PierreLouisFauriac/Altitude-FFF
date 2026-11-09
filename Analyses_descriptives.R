@@ -108,7 +108,7 @@ ggplot() +
     ### construction des dataframes de communautés ###
 names.bourdons <- colnames(bourdons.sp2)
 abundance.bourdons <- colSums(bourdons.sp2, na.rm = TRUE)
-frequency.bourdons <- colSums(bourdons.sp2 > 0, na.rm = TRUE)/2346 #occurence divisée par nombre de sites.
+frequency.bourdons <- colSums(bourdons.sp2 > 0, na.rm = TRUE)/92 #occurence divisée par nombre de sites.
 
 abfreq.bourdons <- data.frame(
   names = names.bourdons,
@@ -128,7 +128,7 @@ abfreq.criquets <- data.frame(
 
 names.oiseaux <- colnames(oiseaux.sp2)
 abundance.oiseaux <- colSums(oiseaux.sp2, na.rm = TRUE)
-frequency.oiseaux <- colSums(oiseaux.sp2 > 0, na.rm = TRUE)/92 #occurence divisée par nombre de sites.
+frequency.oiseaux <- colSums(oiseaux.sp2 > 0, na.rm = TRUE)/2346 #occurence divisée par nombre de sites.
 
 abfreq.oiseaux <- data.frame(
   names = names.oiseaux,
@@ -335,6 +335,7 @@ ggplot() +
     x = "Cumul annuel en millimètre",
     y = "Nombre de sites"
   )
+
 ggplot() +
   geom_histogram(
     aes(x = criquets.env2$elevation),
@@ -376,6 +377,5 @@ ggplot() +
     x = "mètres",
     y = "Nombre de sites"
   )
-
 
 ### Relation Altitude x Précipitaiton x Température
