@@ -1,0 +1,133 @@
+########## Packages utilisés ################################################
+library(tidyverse)
+library(ade4)
+library(factoextra)
+library(FactoMineR)
+
+########## ACP ################################################
+
+### Criquets
+### données
+str(criquets.env)
+
+# NA
+criquets.env %>% filter(if_any(everything(), is.na))
+criquets.env <- criquets.env %>% drop_na()
+
+# Mise en forme
+criquets.env <- criquets.env %>% column_to_rownames("ID")
+criquets.env <- criquets.env %>%
+  mutate(across(c(elevation, SimpsonHabitat, temperature, precipitation), as.numeric))
+
+# ACP orthopteres
+acp_orthos <- dudi.pca(criquets.env, scannf = F, nf = 3)
+
+# Composantes
+acp_orthos_scr <- fviz_screeplot(acp_orthos, title = "Eboulis des valeurs propres de l'ACP", ylab = "% Inertie expliquée")
+acp_orthos_scr
+# Il faut prendre les domensions 1 et 2 et 3
+
+# Cercles de corrélation pour les 3 plans
+acp_orthos_corcircle_1_2 <- fviz_pca_var(acp_orthos, axes = c(1, 2),
+                                         title = "Variables - ACP sur variables climatiques (axes 1-2)",
+                                         repel = TRUE)
+
+acp_orthos_corcircle_1_3 <- fviz_pca_var(acp_orthos, axes = c(1, 3),
+                                         title = "Variables - ACP sur variables climatiques (axes 1-3)",
+                                         repel = TRUE)
+
+acp_orthos_corcircle_2_3 <- fviz_pca_var(acp_orthos, axes = c(2, 3),
+                                         title = "Variables - ACP sur variables climatiques (axes 2-3)",
+                                         repel = TRUE)
+
+acp_orthos_corcircle_1_2 # Oppose complètement élévation et température sur la dimension 1
+                         # Oppose précipitation et SimpsonHabitat
+
+acp_orthos_corcircle_1_3 # Oppose complètement élévation et température sur la dimension 3
+                         # Associe précipitation et SimpsonHabitat sur la dimension 1
+acp_orthos_corcircle_2_3 # Rien de particulier
+
+# Conclusion : c'est surtout l'élévation et la température qui sont opposés
+
+### Bourdons
+### Données
+str(bourdons.env)
+
+# NA
+bourdons.env %>% filter(if_any(everything(), is.na))
+bourdons.env <- bourdons.env %>% drop_na()
+
+# Mise en forme (ID en noms de lignes, le reste en numérique)
+bourdons.env <- bourdons.env %>% column_to_rownames("ID")
+bourdons.env <- bourdons.env %>% mutate(across(everything(), as.numeric))
+
+# ACP bourdons
+acp_bourdons <- dudi.pca(bourdons.env, scannf = FALSE, nf = 3)
+
+# Éboulis
+acp_bourdons_scr <- fviz_screeplot(acp_bourdons,
+                                   title = "Éboulis des valeurs propres de l'ACP (bourdons)",
+                                   ylab = "% Inertie expliquée")
+acp_bourdons_scr
+
+# Cercles de corrélation pour les 3 plans
+acp_bourdons_corcircle_1_2 <- fviz_pca_var(acp_bourdons, axes = c(1, 2),
+                                           title = "Variables - ACP sur variables climatiques, bourdons (axes 1-2)",
+                                           repel = TRUE)
+
+acp_bourdons_corcircle_1_3 <- fviz_pca_var(acp_bourdons, axes = c(1, 3),
+                                           title = "Variables - ACP sur variables climatiques, bourdons (axes 1-3)",
+                                           repel = TRUE)
+
+acp_bourdons_corcircle_2_3 <- fviz_pca_var(acp_bourdons, axes = c(2, 3),
+                                           title = "Variables - ACP sur variables climatiques, bourdons (axes 2-3)",
+                                           repel = TRUE)
+
+acp_bourdons_corcircle_1_2
+acp_bourdons_corcircle_1_3
+acp_bourdons_corcircle_2_3
+
+# Oppose élévation et température
+
+### Oiseaux
+### Données
+str(oiseaux.env)
+
+# NA
+oiseaux.env %>% filter(if_any(everything(), is.na))
+oiseaux.env <- oiseaux.env %>% drop_na()
+
+# Mise en forme (ID en noms de lignes, le reste en numérique)
+oiseaux.env <- oiseaux.env %>% column_to_rownames("ID")
+oiseaux.env <- oiseaux.env %>% mutate(across(everything(), as.numeric))
+
+# ACP oiseaux
+acp_oiseaux <- dudi.pca(oiseaux.env, scannf = FALSE, nf = 3)
+
+# Éboulis
+acp_oiseaux_scr <- fviz_screeplot(acp_oiseaux,
+                                  title = "Éboulis des valeurs propres de l'ACP (oiseaux)",
+                                  ylab = "% Inertie expliquée")
+acp_oiseaux_scr
+
+# Cercles de corrélation pour les 3 plans
+acp_oiseaux_corcircle_1_2 <- fviz_pca_var(acp_oiseaux, axes = c(1, 2),
+                                          title = "Variables - ACP sur variables climatiques, oiseaux (axes 1-2)",
+                                          repel = TRUE)
+
+acp_oiseaux_corcircle_1_3 <- fviz_pca_var(acp_oiseaux, axes = c(1, 3),
+                                          title = "Variables - ACP sur variables climatiques, oiseaux (axes 1-3)",
+                                          repel = TRUE)
+
+acp_oiseaux_corcircle_2_3 <- fviz_pca_var(acp_oiseaux, axes = c(2, 3),
+                                          title = "Variables - ACP sur variables climatiques, oiseaux (axes 2-3)",
+                                          repel = TRUE)
+
+acp_oiseaux_corcircle_1_2
+acp_oiseaux_corcircle_1_3
+acp_oiseaux_corcircle_2_3
+
+# Oppose élévation et température
+
+### Conclusion générale : pour les 3 communautés les conclusion sont les mêmes, soit l'élévation et la température sont anti-corrélé. Plus l'élévation augmente plus la température diminue. Il n'y a pas de lien claire entre precipitation et l'indice de Simpson des habitats, ces dernier ne sont absolument pas corrélé aux température et élévation. Il faudra donc choisir entre température et élévation pour les analyses pour éviter la colinéarité des variables.
+
