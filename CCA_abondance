@@ -1,0 +1,234 @@
+########## Packages utilisés ################################################
+library(tidyverse)
+library(vegan)
+
+########## CCA ################################################
+
+### Criquets ###
+## CCA
+cca_criquets <- cca(criquets.sp2~elevation + SimpsonHabitat + temperature + precipitation, data=criquets.env2)
+cca_criquets
+# inertia total : variation total de la composition spécifique --> 11%
+# inertia constrained : part expliquée par les variables environnementales
+# inertia Unconstrained : part non expliqué
+
+# Rank 4 : 4 variables explicatives
+
+summary(cca_criquets)
+# Importance of components = Proportion de l'inertie totale 
+# - CCA1 = 7,95 %
+# - CCA2 = 1,49 %
+
+# Importance of components = Proportion de l'inertie contrainte uniquement
+# - CCA1 = 73,2%
+# - CCA2 = 13,74%
+
+# --> CCA1 et CCA2 explique à eux deux la majorité de l'inertie contrainte
+
+## Multicolinéarité
+vif.cca(cca_criquets)
+# Généralement il faut supprimer les varaibles avec une valeur supérieur à 10
+# Ici on garde donc tout, en notant que élévation a une valeur de 8.
+
+## Résultats statistiques
+anova.cca(cca_criquets)
+# Pr(>F) = 0.001 - très peu de chance que les valeur observé sont dû au hasard
+# Donc les variables environnementale explique 10% de la distribution des espèces de façon significative
+
+anova.cca(cca_criquets, by="term")
+# Pour chaque variable environnementale, il test l'effet des variables environnementales sur les données
+# elevation        1    0.5595 15.6637  0.001 ***
+# SimpsonHabitat   1    0.0641  1.7956  0.025 *  
+# temperature      1    0.0755  2.1142  0.008 ** 
+# precipitation    1    0.0884  2.4762  0.001 ***
+# -> toutes les variables sont significatives
+
+anova.cca(cca_criquets, by="axis")
+# Comme prévu CCA1 et CCA2 sont significatifs
+
+## Grahiques
+sc <- scores(cca_criquets, display = c("sites", "species", "bp"), scaling = 2)
+
+ggplot() +
+  geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey50") +
+  geom_text(data = as.data.frame(sc$species), aes(CCA1, CCA2, label = rownames(sc$species)),
+            colour = "darkgreen", size = 3) +
+  geom_segment(data = as.data.frame(sc$biplot), aes(x = 0, y = 0, xend = CCA1, yend = CCA2),
+               arrow = arrow(length = unit(0.2, "cm")), colour = "red") +
+  geom_text(data = as.data.frame(sc$biplot), aes(CCA1, CCA2, label = rownames(sc$biplot)),
+            colour = "red", vjust = -0.5) +
+  theme_bw()
+
+plot(cca_criquets, scaling = 2)
+
+# Conclusion : La structure des communauté de criquets est expliqué à 11% par la
+# température, l'hétérogénéité des habitats, l'élévation et les pricipitation de manière significative
+
+### bourdons ###
+## CCA
+cca_bourdons <- cca(bourdons.sp2~elevation + SimpsonHabitat + temperature + precipitation, data=bourdons.env2)
+cca_bourdons
+# inertia total : variation total de la composition spécifique --> 14,7%
+# inertia constrained : part expliquée par les variables environnementales
+# inertia Unconstrained : part non expliqué
+
+# Rank 4 : 4 variables explicatives
+
+summary(cca_bourdons)
+# Importance of components = Proportion de l'inertie totale 
+# - CCA1 = 10,6 %
+# - CCA2 = 1,98 %
+
+# Importance of components = Proportion de l'inertie contrainte uniquement
+# - CCA1 = 72,5%
+# - CCA2 = 13,5%
+
+# --> CCA1 et CCA2 explique à eux deux la majorité de l'inertie contrainte
+
+## Multicolinéarité
+vif.cca(cca_bourdons)
+# Généralement il faut supprimer les varaibles avec une valeur supérieur à 10
+# Ici on supprime donc élévation qui a une valeur de 82.
+
+## CCA v2
+cca_bourdons2 <- cca(bourdons.sp2~SimpsonHabitat + temperature + precipitation, data=bourdons.env2)
+cca_bourdons2
+# inertia total : variation total de la composition spécifique --> 13,2%
+# inertia constrained : part expliquée par les variables environnementales
+# inertia Unconstrained : part non expliqué
+
+# Rank 3 : 3 variables explicatives
+
+summary(cca_bourdons2)
+# Importance of components = Proportion de l'inertie totale 
+# - CCA1 = 10,4 %
+# - CCA2 = 1,63 %
+
+# Importance of components = Proportion de l'inertie contrainte uniquement
+# - CCA1 = 79%
+# - CCA2 = 12,4%
+
+# --> CCA1 et CCA2 explique à eux deux la majorité de l'inertie contrainte
+
+## Multicolinéarité
+vif.cca(cca_bourdons2)
+# C'est bon
+
+## Résultats statistiques
+anova.cca(cca_bourdons2)
+# Pr(>F) = 0.001 - très peu de chance que les valeur observé sont dû au hasard
+# Donc les variables environnementale explique 13,2% de la distribution des espèces de façon significative
+
+anova.cca(cca_bourdons2, by="term")
+# Pour chaque variable environnementale, il test l'effet des variables environnementales sur les données
+# SimpsonHabitat  1    0.0903 1.9160  0.012 *  
+# temperature     1    0.4621 9.7999  0.001 ***
+# precipitation   1    0.0790 1.6763  0.032 * 
+# -> toutes les variables sont significatives
+
+anova.cca(cca_bourdons2, by="axis")
+# Comme prévu CCA1 et CCA2 sont significatifs
+
+## Grahiques
+sc <- scores(cca_bourdons2, display = c("sites", "species", "bp"), scaling = 2)
+
+ggplot() +
+  geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey50") +
+  geom_text(data = as.data.frame(sc$species), aes(CCA1, CCA2, label = rownames(sc$species)),
+            colour = "darkgreen", size = 3) +
+  geom_segment(data = as.data.frame(sc$biplot), aes(x = 0, y = 0, xend = CCA1, yend = CCA2),
+               arrow = arrow(length = unit(0.2, "cm")), colour = "red") +
+  geom_text(data = as.data.frame(sc$biplot), aes(CCA1, CCA2, label = rownames(sc$biplot)),
+            colour = "red", vjust = -0.5) +
+  theme_bw()
+
+plot(cca_bourdons, scaling = 2)
+
+# Conclusion : La structure des communauté de bourdons est expliqué à 13,2% par la
+# température, l'hétérogénéité des habitats et les pricipitation de manière significative
+
+### oiseaux ###
+## CCA
+cca_oiseaux <- cca(oiseaux.sp2~elevation + SimpsonHabitat + temperature + precipitation, data=oiseaux.env2)
+cca_oiseaux
+# inertia total : variation total de la composition spécifique --> 3%
+# inertia constrained : part expliquée par les variables environnementales
+# inertia Unconstrained : part non expliqué
+
+# Rank 4 : 4 variables explicatives
+
+summary(cca_oiseaux)
+# Importance of components = Proportion de l'inertie totale 
+# - CCA1 = 2,16 %
+# - CCA2 = 0,816 %
+
+# Importance of components = Proportion de l'inertie contrainte uniquement
+# - CCA1 = 66,32%
+# - CCA2 = 25,04%
+
+# --> CCA1 et CCA2 explique à eux deux la majorité de l'inertie contrainte
+
+## Multicolinéarité
+vif.cca(cca_oiseaux)
+# Généralement il faut supprimer les varaibles avec une valeur supérieur à 10
+# Ici on enlève donc élévation qui est à 11.
+
+## CCA v2
+cca_oiseaux2 <- cca(oiseaux.sp2~SimpsonHabitat + temperature + precipitation, data=oiseaux.env2)
+cca_oiseaux2
+# inertia total : variation total de la composition spécifique --> 3%
+# inertia constrained : part expliquée par les variables environnementales
+# inertia Unconstrained : part non expliqué
+
+# Rank 3 : 3 variables explicatives
+
+summary(cca_oiseaux2)
+# Importance of components = Proportion de l'inertie totale 
+# - CCA1 = 2 %
+# - CCA2 = 0,81 %
+
+# Importance of components = Proportion de l'inertie contrainte uniquement
+# - CCA1 = 66,8%
+# - CCA2 = 27,16%
+
+# --> CCA1 et CCA2 explique à eux deux la majorité de l'inertie contrainte
+
+## Multicolinéarité
+vif.cca(cca_oiseaux2)
+# c'est bon
+
+## Résultats statistiques
+anova.cca(cca_oiseaux2)
+# Pr(>F) = 0.001 - très peu de chance que les valeur observé sont dû au hasard
+# Donc les variables environnementale explique 3% de la distribution des espèces de façon significative
+
+anova.cca(cca_oiseaux2, by="term")
+# Pour chaque variable environnementale, il test l'effet des variables environnementales sur les données
+# SimpsonHabitat    1    0.1801 21.172  0.001 ***
+# temperature       1    0.3507 41.239  0.001 ***
+# precipitation     1    0.0765  8.996  0.001 ***
+# -> toutes les variables sont significatives
+
+anova.cca(cca_oiseaux2, by="axis")
+# Comme prévu CCA1 et CCA2 sont significatifs
+
+## Grahiques
+sc <- scores(cca_oiseaux2, display = c("sites", "species", "bp"), scaling = 2)
+
+ggplot() +
+  geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey50") +
+  geom_text(data = as.data.frame(sc$species), aes(CCA1, CCA2, label = rownames(sc$species)),
+            colour = "darkgreen", size = 3) +
+  geom_segment(data = as.data.frame(sc$biplot), aes(x = 0, y = 0, xend = CCA1, yend = CCA2),
+               arrow = arrow(length = unit(0.2, "cm")), colour = "red") +
+  geom_text(data = as.data.frame(sc$biplot), aes(CCA1, CCA2, label = rownames(sc$biplot)),
+            colour = "red", vjust = -0.5) +
+  theme_bw()
+
+plot(cca_oiseaux, scaling = 2)
+
+# Conclusion : La structure des communauté d'oiseaux est expliqué à 3% par la
+# température, l'hétérogénéité des habitats et les pricipitation de manière significative
+
+
+
