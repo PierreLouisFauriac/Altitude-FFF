@@ -13,31 +13,6 @@ library("dplyr")
 # IDEM pour criquets, criquets.env, criquet.sp
 # IDEM pour bourdons, bourdons.env, bourdons.sp
 
-#Attribution des valeurs ID comme noms de lignes
-rownames(oiseaux)= oiseaux$ID
-rownames(oiseaux.env)= oiseaux.env$ID
-rownames(oiseaux.sp)= oiseaux.sp$ID
-
-oiseaux2 = oiseaux[,-1]
-oiseaux.env2 = oiseaux.env[,-1]
-oiseaux.sp2 = oiseaux.sp[,-1]
-
-rownames(criquets)= criquets$ID
-rownames(criquets.env)= criquets.env$ID
-rownames(criquets.sp)= criquets.sp$ID
-
-criquets2 = criquets[,-1]
-criquets.env2 = criquets.env[,-1]
-criquets.sp2 = criquets.sp[,-1]
-
-rownames(bourdons)= bourdons$ID
-rownames(bourdons.env)= bourdons.env$ID
-rownames(bourdons.sp)= bourdons.sp$ID
-
-bourdons2 = bourdons[,-1]
-bourdons.env2 = bourdons.env[,-1]
-bourdons.sp2 = bourdons.sp[,-1]
-
 ########### Exploration des données Espèces ##########
 
 # richesse spécifique (S)
@@ -241,8 +216,8 @@ oiseaux.env2 = oiseaux.env2 %>%
 
 bourdons.env2 = bourdons.env2 %>%
   mutate(
-    temperature2 = Temperature /10,
-    precipitation2 = Precipitation /10
+    temperature2 = temperature /10,
+    precipitation2 = precipitation /10
   )
 
 ### Distribution des variables environnemnetales (univarié)
@@ -379,3 +354,4 @@ ggplot() +
   )
 
 ### Relation Altitude x Précipitaiton x Température
+
