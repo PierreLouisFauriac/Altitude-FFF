@@ -1,0 +1,71 @@
+###AFC
+library(ade4)
+library(factoextra)
+
+###AFC - Bourdons
+
+afc.bourd<-dudi.coa(bourdons.sp2,scannf = F, nf = 3)
+
+##############################################################
+afc.bourd$eig
+# coordonnées des sites ( = lignes)
+head(afc.bourd$li)
+# scores normés des sites ( = lignes)
+head(afc.bourd$l1)
+# coordonnées des espèces ( = colonnes)
+head(afc.bourd$co)
+# scores normés des espèces ( = colonnes)
+head(afc.bourd$c1)
+# poids des sites ( = lignes)
+head(afc.bourd$lw)
+# poids des espèces ( = colonnes)
+head(afc.bourd$cw)
+##############################################################
+
+## représentations graphiques :
+fc1 <- fviz_ca(afc.bourd,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Bourdons Cantabrie")
+fc1
+
+fc2 <- fviz_ca_row(afc.bourd,col.row = "#3b528b",
+                   title = "AFC - Bourdons Cantabrie : sites")
+fc2
+
+fc3 <- fviz_screeplot(afc.bourd, addlabels = TRUE,
+                      title = "Eboulis des variances de l'AFC",
+                      xlab = "Dimensions (= composantes)",
+                      ylab = "% d'inertie expliquée")
+fc3
+
+###AFC - Criquets
+afc.criq<-dudi.coa(criquets.sp2,scannf = F, nf = 3)
+
+fc1 <- fviz_ca(afc.criq,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Criquets Cantabrie")
+fc1
+
+fc2 <- fviz_ca_row(afc.criq,col.row = "#3b528b",
+                   title = "AFC - Criquets Cantabrie : sites")
+fc2
+
+fc3 <- fviz_screeplot(afc.criq, addlabels = TRUE,
+                      title = "Eboulis des variances de l'AFC",
+                      xlab = "Dimensions (= composantes)",
+                      ylab = "% d'inertie expliquée")
+fc3
+###AFC - Oiseaux
+afc.ois<-dudi.coa(oiseaux.sp2,scannf = F, nf = 3)
+
+fc1 <- fviz_ca(afc.ois,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Oiseaux Cantabrie")
+fc1
+
+fc2 <- fviz_ca_row(afc.ois,col.row = "#3b528b",
+                   title = "AFC - Oiseaux Cantabrie : sites")
+fc2
+
+fc3 <- fviz_screeplot(afc.ois, addlabels = TRUE,
+                      title = "Eboulis des variances de l'AFC",
+                      xlab = "Dimensions (= composantes)",
+                      ylab = "% d'inertie expliquée")
+fc3
