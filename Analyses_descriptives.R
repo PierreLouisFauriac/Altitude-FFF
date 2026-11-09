@@ -8,7 +8,7 @@ library("dplyr")
 
 ### noms des objets, rappel :
 # bourdons = tableau complète : ID, infos envir, infos espèces
-# bourdons.env = extration des informations envir : ID, enviro
+# bourdons.env = extration des informations envir : ID, enviro. Rappel, température en dixième de °C, cumul précip en dixième de mm.
 # bourdons.sp = extraction des informations espèces : ID, espèces
 # IDEM pour criquets, criquets.env, criquet.sp
 # IDEM pour bourdons, bourdons.env, bourdons.sp
@@ -225,5 +225,115 @@ abfreq.bourdons %>%
   )
 
 
-# Exploration des données Environnementales ##########
+########### Exploration des données Environnementales ##########
+### Conversion de température et précipitation en unités réelles
+criquets.env2 = criquets.env2 %>%
+  mutate(
+    temperature2 = temperature /10,
+    precipitation2 = precipitation /10
+  )
 
+oiseaux.env2 = oiseaux.env2 %>%
+  mutate(
+    temperature2 = temperature /10,
+    precipitation2 = precipitation /10
+  )
+
+bourdons.env2 = bourdons.env2 %>%
+  mutate(
+    temperature2 = Temperature /10,
+    precipitation2 = Precipitation /10
+  )
+
+### Distribution des variables environnemnetales (univarié)
+summary(criquets.env2)
+summary(oiseaux.env2)
+summary(bourdons.env2)
+
+
+### Graphiques : histogrammes
+ggplot() +
+  geom_histogram(
+    aes(x = criquets.env2$temperature2),
+    binwidth = 1,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Température moyenne des sites pour l'étude des criquets",
+    x = "Température moyenne annuelle en °C",
+    y = "Nombre de sites"
+  )
+
+ggplot() +
+  geom_histogram(
+    aes(x = criquets.env2$precipitation2),
+    binwidth = 100,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Cumul des précipitations sur les sites pour l'étude des criquets",
+    x = "Cumul annuel en millimètre",
+    y = "Nombre de sites"
+  )
+
+ggplot() +
+  geom_histogram(
+    aes(x = bourdons.env2$temperature2),
+    binwidth = 1,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Température moyenne des sites pour l'étude des bourdons",
+    x = "Température moyenne annuelle en °C",
+    y = "Nombre de sites"
+  )
+
+ggplot() +
+  geom_histogram(
+    aes(x = bourdons.env2$precipitation2),
+    binwidth = 100,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Cumul des précipitations sur les sites pour l'étude des bourdons",
+    x = "Cumul annuel en millimètre",
+    y = "Nombre de sites"
+  )
+
+ggplot() +
+  geom_histogram(
+    aes(x = oiseaux.env2$temperature2),
+    binwidth = 1,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Température moyenne des sites pour l'étude des oiseaux",
+    x = "Température moyenne annuelle en °C",
+    y = "Nombre de sites"
+  )
+
+ggplot() +
+  geom_histogram(
+    aes(x = oiseaux.env2$precipitation2),
+    binwidth = 100,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Cumul des précipitations sur les sites pour l'étude des oiseaux",
+    x = "Cumul annuel en millimètre",
+    y = "Nombre de sites"
+  )
+
+### Relation Altitude x Précipitaiton x Température
