@@ -335,5 +335,47 @@ ggplot() +
     x = "Cumul annuel en millimètre",
     y = "Nombre de sites"
   )
+ggplot() +
+  geom_histogram(
+    aes(x = criquets.env2$elevation),
+    binwidth = 200,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Altitude des sites pour l'étude des criquets",
+    x = "mètres",
+    y = "Nombre de sites"
+  )
+
+ggplot() +
+  geom_histogram(
+    aes(x = bourdons.env2$Elevation),
+    binwidth = 100,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Altitude des sites pour l'étude des bourdons",
+    x = "mètres",
+    y = "Nombre de sites"
+  )
+
+ggplot() +
+  geom_histogram(
+    aes(x = oiseaux.env2$elevation),
+    binwidth = 200,
+    fill = "darkseagreen3",
+    color = "black"
+  ) +
+  theme_classic() +
+  labs(
+    title = "Altitude des sites pour l'étude des oiseaux",
+    x = "mètres",
+    y = "Nombre de sites"
+  )
+
 
 ### Relation Altitude x Précipitaiton x Température
