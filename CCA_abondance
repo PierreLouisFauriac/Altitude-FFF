@@ -3,10 +3,22 @@ library(tidyverse)
 library(vegan)
 
 ########## CCA ################################################
+### Formatage des tables ###
+bourdons.sp3 #table sp sans sites 92 et 82
+bourdons.env3 = bourdons.env2[!(rownames(bourdons.env2) %in% c("82", "92")), ]
+# table env sans sites 82 et 92
+
+oiseaux.sp3 # table sp. sans site 2188
+oiseaux.env3 = oiseaux.env2[!(rownames(oiseaux.env2) %in% c("2188")), ]
+# table env sans site 2188
+
+criquets.sp3 = criquets.sp2
+criquets.env3 = criquets.env2
+# Pas de changement de contenu, simplement changement de noms.
 
 ### Criquets ###
 ## CCA
-cca_criquets <- cca(criquets.sp2~elevation + SimpsonHabitat + temperature + precipitation, data=criquets.env2)
+cca_criquets <- cca(criquets.sp3~elevation + SimpsonHabitat + temperature + precipitation, data=criquets.env3)
 cca_criquets
 # inertia total : variation total de la composition spécifique --> 11%
 # inertia constrained : part expliquée par les variables environnementales
@@ -66,9 +78,9 @@ plot(cca_criquets, scaling = 2)
 
 ### bourdons ###
 ## CCA
-cca_bourdons <- cca(bourdons.sp2~elevation + SimpsonHabitat + temperature + precipitation, data=bourdons.env2)
+cca_bourdons <- cca(bourdons.sp3~elevation + SimpsonHabitat + temperature + precipitation, data=bourdons.env3)
 cca_bourdons
-# inertia total : variation total de la composition spécifique --> 14,7%
+# inertia total : variation total de la composition spécifique --> 15,8% (14,7% avec sites 82, 92)
 # inertia constrained : part expliquée par les variables environnementales
 # inertia Unconstrained : part non expliqué
 
@@ -76,37 +88,37 @@ cca_bourdons
 
 summary(cca_bourdons)
 # Importance of components = Proportion de l'inertie totale 
-# - CCA1 = 10,6 %
-# - CCA2 = 1,98 %
+# - CCA1 = 11,6 %
+# - CCA2 = 2,15 %
 
 # Importance of components = Proportion de l'inertie contrainte uniquement
-# - CCA1 = 72,5%
-# - CCA2 = 13,5%
+# - CCA1 = 73,4%
+# - CCA2 = 13,6%
 
 # --> CCA1 et CCA2 explique à eux deux la majorité de l'inertie contrainte
 
 ## Multicolinéarité
 vif.cca(cca_bourdons)
 # Généralement il faut supprimer les varaibles avec une valeur supérieur à 10
-# Ici on supprime donc élévation qui a une valeur de 82.
+# Ici on supprime donc élévation qui a une valeur de 81.
 
 ## CCA v2
-cca_bourdons2 <- cca(bourdons.sp2~SimpsonHabitat + temperature + precipitation, data=bourdons.env2)
+cca_bourdons2 <- cca(bourdons.sp3~SimpsonHabitat + temperature + precipitation, data=bourdons.env3)
 cca_bourdons2
-# inertia total : variation total de la composition spécifique --> 13,2%
-# inertia constrained : part expliquée par les variables environnementales
+# inertia total : variation total de la composition spécifique --> 4,36
+# inertia constrained : part expliquée par les variables environnementales 14,26%
 # inertia Unconstrained : part non expliqué
 
 # Rank 3 : 3 variables explicatives
 
 summary(cca_bourdons2)
 # Importance of components = Proportion de l'inertie totale 
-# - CCA1 = 10,4 %
-# - CCA2 = 1,63 %
+# - CCA1 = 11,42 %
+# - CCA2 = 1,69 %
 
 # Importance of components = Proportion de l'inertie contrainte uniquement
-# - CCA1 = 79%
-# - CCA2 = 12,4%
+# - CCA1 = 80%
+# - CCA2 = 11,9%
 
 # --> CCA1 et CCA2 explique à eux deux la majorité de l'inertie contrainte
 
@@ -121,13 +133,15 @@ anova.cca(cca_bourdons2)
 
 anova.cca(cca_bourdons2, by="term")
 # Pour chaque variable environnementale, il test l'effet des variables environnementales sur les données
-# SimpsonHabitat  1    0.0903 1.9160  0.012 *  
-# temperature     1    0.4621 9.7999  0.001 ***
-# precipitation   1    0.0790 1.6763  0.032 * 
-# -> toutes les variables sont significatives
+# SimpsonHabitat  1    0.0886  2.0387  0.022 *
+# temperature     1    0.4613 10.6202  0.001 ***
+# precipitation   1    0.0715  1.6469  0.061 .
+# Residual       86    3.7354
+# -> La température et le SimpsonHabitats sont significatifs seulements.
 
 anova.cca(cca_bourdons2, by="axis")
-# Comme prévu CCA1 et CCA2 sont significatifs
+# CCA1 et CCA2 sont significatifs lorsqu'on garde les sites 82 et 92
+# Seul CCA1 est significatif lorsqu'on retire 82 et 92.
 
 ## Grahiques
 sc <- scores(cca_bourdons2, display = c("sites", "species", "bp"), scaling = 2)
@@ -144,40 +158,40 @@ ggplot() +
 
 plot(cca_bourdons, scaling = 2)
 
-# Conclusion : La structure des communauté de bourdons est expliqué à 13,2% par la
-# température, l'hétérogénéité des habitats et les pricipitation de manière significative
+# Conclusion : La structure des communauté de bourdons est expliqué à 14,6% (13,2% avec sites 82 et 92) par la
+# température principalement puis par l'hétérogénéité des habitats, de manière significative
 
 ### oiseaux ###
 ## CCA
-cca_oiseaux <- cca(oiseaux.sp2~elevation + SimpsonHabitat + temperature + precipitation, data=oiseaux.env2)
+cca_oiseaux <- cca(oiseaux.sp3~elevation + SimpsonHabitat + temperature + precipitation, data=oiseaux.env3)
 cca_oiseaux
-# inertia total : variation total de la composition spécifique --> 3%
-# inertia constrained : part expliquée par les variables environnementales
+# inertia total : variation total de la composition spécifique --> 19,7
+# inertia constrained : part expliquée par les variables environnementales --> 3,3%
 # inertia Unconstrained : part non expliqué
 
 # Rank 4 : 4 variables explicatives
 
 summary(cca_oiseaux)
 # Importance of components = Proportion de l'inertie totale 
-# - CCA1 = 2,16 %
-# - CCA2 = 0,816 %
+# - CCA1 = 2,21 %
+# - CCA2 = 0,814 %
 
 # Importance of components = Proportion de l'inertie contrainte uniquement
-# - CCA1 = 66,32%
-# - CCA2 = 25,04%
+# - CCA1 = 66,78%
+# - CCA2 = 24,56%
 
 # --> CCA1 et CCA2 explique à eux deux la majorité de l'inertie contrainte
 
 ## Multicolinéarité
 vif.cca(cca_oiseaux)
 # Généralement il faut supprimer les varaibles avec une valeur supérieur à 10
-# Ici on enlève donc élévation qui est à 11.
+# Ici on enlève donc élévation qui est à 10,88.
 
 ## CCA v2
-cca_oiseaux2 <- cca(oiseaux.sp2~SimpsonHabitat + temperature + precipitation, data=oiseaux.env2)
+cca_oiseaux2 <- cca(oiseaux.sp3~SimpsonHabitat + temperature + precipitation, data=oiseaux.env3)
 cca_oiseaux2
-# inertia total : variation total de la composition spécifique --> 3%
-# inertia constrained : part expliquée par les variables environnementales
+# inertia total : variation total de la composition spécifique
+# inertia constrained : part expliquée par les variables environnementales --> 3,5%
 # inertia Unconstrained : part non expliqué
 
 # Rank 3 : 3 variables explicatives
@@ -188,8 +202,8 @@ summary(cca_oiseaux2)
 # - CCA2 = 0,81 %
 
 # Importance of components = Proportion de l'inertie contrainte uniquement
-# - CCA1 = 66,8%
-# - CCA2 = 27,16%
+# - CCA1 = 67,28%
+# - CCA2 = 26,64%
 
 # --> CCA1 et CCA2 explique à eux deux la majorité de l'inertie contrainte
 
@@ -210,7 +224,7 @@ anova.cca(cca_oiseaux2, by="term")
 # -> toutes les variables sont significatives
 
 anova.cca(cca_oiseaux2, by="axis")
-# Comme prévu CCA1 et CCA2 sont significatifs
+# Comme prévu CCA1 et CCA2 et CCA3 sont significatifs
 
 ## Grahiques
 sc <- scores(cca_oiseaux2, display = c("sites", "species", "bp"), scaling = 2)
@@ -229,6 +243,3 @@ plot(cca_oiseaux, scaling = 2)
 
 # Conclusion : La structure des communauté d'oiseaux est expliqué à 3% par la
 # température, l'hétérogénéité des habitats et les pricipitation de manière significative
-
-
-
