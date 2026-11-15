@@ -3,7 +3,6 @@ library(ade4)
 library(factoextra)
 
 ###AFC - Bourdons
-bourdons.sp3 <- bourdons.sp2[!(rownames(bourdons.sp2) %in% c("82", "92")), ]
 afc.bourd<-dudi.coa(bourdons.sp2,scannf = F, nf = 3)
 
 ##############################################################
@@ -26,6 +25,16 @@ head(afc.bourd$cw)
 fc1 <- fviz_ca(afc.bourd,col.row = "#3b528b",col.col = "#fde725",
                title = "AFC - Bourdons Cantabrie")
 fc1
+# Sites 82 et 92 très éloigné du reste.
+bourdons.sp2["82", ]
+bourdons.sp2["92", ]
+# regroupent 60% de l'effectif de B.P Montanus, espèce rare. Donc artéfact satistique de Chi2
+
+bourdons.sp3 <- bourdons.sp2[!(rownames(bourdons.sp2) %in% c("82", "92")), ] # AFC sans 82 ET 92
+afc.bourd<-dudi.coa(bourdons.sp3,scannf = F, nf = 3)
+fc1 <- fviz_ca(afc.bourd,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Bourdons Cantabrie")
+fc1
 
 fc2 <- fviz_ca_row(afc.bourd,col.row = "#3b528b",
                    title = "AFC - Bourdons Cantabrie : sites")
@@ -36,8 +45,9 @@ fc3 <- fviz_screeplot(afc.bourd, addlabels = TRUE,
                       xlab = "Dimensions (= composantes)",
                       ylab = "% d'inertie expliquée")
 fc3
-bourdons.sp2["82", ]
-bourdons.sp2["92", ]
+
+
+
 ###AFC - Criquets
 afc.criq<-dudi.coa(criquets.sp2,scannf = F, nf = 3)
 
@@ -60,6 +70,16 @@ afc.ois<-dudi.coa(oiseaux.sp2,scannf = F, nf = 3)
 fc1 <- fviz_ca(afc.ois,col.row = "#3b528b",col.col = "#fde725",
                title = "AFC - Oiseaux Cantabrie")
 fc1
+# 2188 largement éloigné de tout l'échantillon. Avec Larus michaelis associé.
+oiseaux.sp2["2188",]
+# Artefact statistuque lié à la rareté de L. michaelis dans le jeu de données. Pas de fondement écologique réel
+
+oiseaux.sp3 <- oiseaux.sp2[!(rownames(oiseaux.sp2) %in% c("2188")), ] #AFC sans 2188
+afc.ois<-dudi.coa(oiseaux.sp3,scannf = F, nf = 3)
+
+fc1 <- fviz_ca(afc.ois,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Oiseaux Cantabrie")
+fc1
 
 fc2 <- fviz_ca_row(afc.ois,col.row = "#3b528b",
                    title = "AFC - Oiseaux Cantabrie : sites")
@@ -70,4 +90,4 @@ fc3 <- fviz_screeplot(afc.ois, addlabels = TRUE,
                       xlab = "Dimensions (= composantes)",
                       ylab = "% d'inertie expliquée")
 fc3
-oiseaux.sp2["2188", ]
+
