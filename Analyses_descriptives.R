@@ -1,7 +1,6 @@
 ########## Packages utilisés ################################################
 
-library("ggplot2")
-library("dplyr")
+library(tidyverse)
 
 ########## Analyses préliminaires ###########################################
 
@@ -29,7 +28,6 @@ summary(S.oiseaux)
 # hist(S.criquets) #version R base (simple)
 # hist(S.bourdons)
 # hist(S.oiseaux)
-
 
 #criquets
 ggplot() +
@@ -76,11 +74,11 @@ ggplot() +
     y = "Nombre de sites"
   )
 
+## Espèces les plus fréquentes
 # Diagramme d'abondance cumulée décroissante par espèces
-
 # Calcule de l'abondance cumulée et de la fréquence par taxons (bourdons, criquets, bourdons)
 
-    ### construction des dataframes de communautés ###
+### construction des dataframes de communautés ###
 names.bourdons <- colnames(bourdons.sp2)
 abundance.bourdons <- colSums(bourdons.sp2, na.rm = TRUE)
 frequency.bourdons <- colSums(bourdons.sp2 > 0, na.rm = TRUE)/92 #occurence divisée par nombre de sites.
@@ -110,7 +108,7 @@ abfreq.oiseaux <- data.frame(
   abundance = abundance.oiseaux,
   frequency = frequency.oiseaux
 )
-    ### Graphiques d'abondances et de fréquences par communautés ###
+### Graphiques d'abondances et de fréquences par communautés ###
 abfreq.oiseaux %>%
   arrange(desc(abundance)) %>%
   slice_head(n = 20) %>%
@@ -198,6 +196,124 @@ abfreq.bourdons %>%
     plot.title = element_text(face = "bold", hjust = 0.5),
     axis.text = element_text(color = "black")
   )
+
+## Espèces les plus rares
+# Diagramme d'abondance cumulée croissante par espèces
+# Calcule de l'abondance cumulée et de la fréquence par taxons (bourdons, criquets, bourdons)
+
+### Graphiques d'abondances et de fréquences par communautés ###
+abfreq.oiseaux %>%
+  arrange(abundance) %>%
+  slice_head(n = 20) %>%
+  mutate(
+    frequency_pct = frequency * 100, #passage de fréquence en %
+    label = paste0(abundance, "  |  ",
+                   round(frequency_pct, 1), "%") #création du label
+  ) %>%
+  ggplot(aes(x = reorder(names, abundance),
+             y = abundance)) +
+  geom_col(fill = "steelblue") +
+  geom_text(
+    aes(label = label),
+    hjust = -0.1,
+    size = 3
+  ) +
+  coord_flip() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.20))) +
+  theme_minimal() +
+  labs(
+    x = NULL,
+    y = "Abondance cumulée (2346 relevés)",
+    title = "Abondance cumulée et fréquence d'occurence des 20 espèces de oiseaux les plus communes"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text = element_text(color = "black")
+  )
+
+
+abfreq.criquets %>%
+  arrange(abundance) %>%
+  slice_head(n = 20) %>%
+  mutate(
+    frequency_pct = frequency * 100,
+    label = paste0(abundance, "  |  ",
+                   round(frequency_pct, 1), "%")
+  ) %>%
+  ggplot(aes(x = reorder(names, abundance),
+             y = abundance)) +
+  geom_col(fill = "steelblue") +
+  geom_text(
+    aes(label = label),
+    hjust = -0.1,
+    size = 3
+  ) +
+  coord_flip() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.20))) +
+  theme_minimal() +
+  labs(
+    x = NULL,
+    y = "Abondance cumulée (189 relevés)",
+    title = "Abondance cumulée et fréquence d'occurence des 20 espèces de criquets les plus communes"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text = element_text(color = "black")
+  )
+
+abfreq.bourdons %>%
+  arrange(abundance) %>%
+  slice_head(n = 20) %>%
+  mutate(
+    frequency_pct = frequency * 100,
+    label = paste0(abundance, "  |  ",
+                   round(frequency_pct, 1), "%")
+  ) %>%
+  ggplot(aes(x = reorder(names, abundance),
+             y = abundance)) +
+  geom_col(fill = "steelblue") +
+  geom_text(
+    aes(label = label),
+    hjust = -0.1,
+    size = 3
+  ) +
+  coord_flip() +
+  scale_y_continuous(expand = expansion(mult = c(0, 0.20))) +
+  theme_minimal() +
+  labs(
+    x = NULL,
+    y = "Abondance cumulée (92 relevés)",
+    title = "Abondance cumulée et fréquence d'occurence des 20 espèces de bourdons les plus communes"
+  ) +
+  theme(
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    axis.text = element_text(color = "black")
+  )
+
+## Espèces rares (fréquence < 5 %)
+# fréquence = nb de sites où l'espèce est présente / nb total de sites
+
+rares.oiseaux  <- abfreq.oiseaux  %>% filter(frequency < 0.05) %>% arrange(frequency)
+rares.criquets <- abfreq.criquets %>% filter(frequency < 0.05) %>% arrange(frequency)
+rares.bourdons <- abfreq.bourdons %>% filter(frequency < 0.05) %>% arrange(frequency)
+
+# nombre d'espèces rares par taxon
+nrow(rares.oiseaux)
+nrow(rares.criquets)
+nrow(rares.bourdons)
+
+# liste des espèces rares (avec abondance et fréquence)
+rares.oiseaux
+rares.criquets
+rares.bourdons
+
+# tableau récapitulatif
+tibble(
+  taxon       = c("Oiseaux", "Criquets", "Bourdons"),
+  nb_especes  = c(nrow(abfreq.oiseaux), nrow(abfreq.criquets), nrow(abfreq.bourdons)),
+  nb_rares    = c(nrow(rares.oiseaux), nrow(rares.criquets), nrow(rares.bourdons))
+) %>%
+  mutate(pct_rares = round(100 * nb_rares / nb_especes, 1))
 
 
 ########### Exploration des données Environnementales ##########
@@ -353,5 +469,6 @@ ggplot() +
     y = "Nombre de sites"
   )
 
-### Relation Altitude x Précipitaiton x Température
+## Richesse spécifique sur gradient altitudinale
 
+### A FAIIIIIIIIIIIIIIIIIIIIIRE
