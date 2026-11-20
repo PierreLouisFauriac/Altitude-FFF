@@ -28,5 +28,5 @@ Environnement :
 à faire...
 
 #### Analyses_multivar
-Script d'analyses multivariées pour traiter la probélmatique
+Script d'analyses multivariées pour traiter la problématique
 
