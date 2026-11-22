@@ -522,3 +522,81 @@ ggsave(filename = "plot.rich.oiseaux.png",
        units    = "cm",
        dpi      = 300,
        bg       = "white")
+
+
+## Type de réponses des espèces au gradient altitudinale
+
+## Criquets
+
+# 1. Passage au format long : une ligne = un site x une espèce
+criquets_long <- criquets2 %>%
+  pivot_longer(cols = -c(elevation, SimpsonHabitat, temperature, precipitation),
+               names_to = "espece", values_to = "abondance")
+
+# 2. Sélection des espèces présentes dans plus de 5 % des sites
+especes_communes_criquets <- criquets_long %>%
+  group_by(espece) %>%
+  summarise(freq = mean(abondance > 0)) %>% # aide IA, je n'arrivais vraiement pas 
+  filter(freq > 0.05)
+
+criquets_communs <- criquets_long %>%
+  filter(espece %in% especes_communes_criquets$espece)
+
+# 3. Une figure, un graphique par espèce : abondance ~ altitude + courbe lissée gam
+ggplot(criquets_communs, aes(x = elevation, y = abondance)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "gam", colour = "red") +
+  facet_wrap(~ espece, scales = "free_y") +
+  labs(x = "Altitude (m)", y = "Abondance par site") +
+  theme_bw()
+
+## bourdons
+
+# 1. Passage au format long : une ligne = un site x une espèce
+bourdons_long <- bourdons2 %>%
+  pivot_longer(cols = -c(elevation, SimpsonHabitat, temperature, precipitation),
+               names_to = "espece", values_to = "abondance")
+
+# 2. Sélection des espèces présentes dans plus de 5 % des sites
+especes_communes_bourdons <- bourdons_long %>%
+  group_by(espece) %>%
+  summarise(freq = mean(abondance > 0)) %>% # aide IA, je n'arrivais vraiement pas 
+  filter(freq > 0.05)
+
+bourdons_communs <- bourdons_long %>%
+  filter(espece %in% especes_communes_bourdons$espece)
+
+# 3. Une figure, un graphique par espèce : abondance ~ altitude + courbe lissée gam
+ggplot(bourdons_communs, aes(x = elevation, y = abondance)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "gam", colour = "red") +
+  facet_wrap(~ espece, scales = "free_y") +
+  labs(x = "Altitude (m)", y = "Abondance par site") +
+  theme_bw()
+
+## oiseaux
+
+# 1. Passage au format long : une ligne = un site x une espèce
+oiseaux_long <- oiseaux2 %>%
+  pivot_longer(cols = -c(elevation, SimpsonHabitat, temperature, precipitation),
+               names_to = "espece", values_to = "abondance")
+
+# 2. Sélection des espèces présentes dans plus de 5 % des sites
+especes_communes_oiseaux <- oiseaux_long %>%
+  group_by(espece) %>%
+  summarise(freq = mean(abondance > 0)) %>% # aide IA, je n'arrivais vraiement pas 
+  filter(freq > 0.05)
+
+oiseaux_communs <- oiseaux_long %>%
+  filter(espece %in% especes_communes_oiseaux$espece)
+
+# 3. Une figure, un graphique par espèce : abondance ~ altitude + courbe lissée gam
+ggplot(oiseaux_communs, aes(x = elevation, y = abondance)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "gam", colour = "red") +
+  facet_wrap(~ espece, scales = "free_y") +
+  labs(x = "Altitude (m)", y = "Abondance par site") +
+  theme_bw()
+
+# Conclusion : on voit que pour les 3 groupes les réponses des espèces face au 
+# gradient environnementale sont plutôt unimodale.
