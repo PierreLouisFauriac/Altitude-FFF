@@ -545,7 +545,7 @@ criquets_communs <- criquets_long %>%
 # 3. Une figure, un graphique par espèce : abondance ~ altitude + courbe lissée gam
 ggplot(criquets_communs, aes(x = elevation, y = abondance)) +
   geom_point(alpha = 0.3) +
-  geom_smooth(method = "gam", colour = "red") +
+  geom_smooth(method = "gam", colour = "red") + # permet de lisser la réponse et de pondérer avec le nombre de site
   facet_wrap(~ espece, scales = "free_y") +
   labs(x = "Altitude (m)", y = "Abondance par site") +
   theme_bw()
@@ -569,7 +569,7 @@ bourdons_communs <- bourdons_long %>%
 # 3. Une figure, un graphique par espèce : abondance ~ altitude + courbe lissée gam
 ggplot(bourdons_communs, aes(x = elevation, y = abondance)) +
   geom_point(alpha = 0.3) +
-  geom_smooth(method = "gam", colour = "red") +
+  geom_smooth(method = "gam", colour = "red") + # permet de lisser la réponse et de pondérer avec le nombre de site
   facet_wrap(~ espece, scales = "free_y") +
   labs(x = "Altitude (m)", y = "Abondance par site") +
   theme_bw()
@@ -593,10 +593,11 @@ oiseaux_communs <- oiseaux_long %>%
 # 3. Une figure, un graphique par espèce : abondance ~ altitude + courbe lissée gam
 ggplot(oiseaux_communs, aes(x = elevation, y = abondance)) +
   geom_point(alpha = 0.3) +
-  geom_smooth(method = "gam", colour = "red") +
+  geom_smooth(method = "gam", colour = "red") + # permet de lisser la réponse et de pondérer avec le nombre de site
   facet_wrap(~ espece, scales = "free_y") +
   labs(x = "Altitude (m)", y = "Abondance par site") +
   theme_bw()
 
 # Conclusion : on voit que pour les 3 groupes les réponses des espèces face au 
 # gradient environnementale sont plutôt unimodale.
+
