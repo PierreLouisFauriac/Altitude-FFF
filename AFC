@@ -117,3 +117,80 @@ fc3 <- fviz_screeplot(afc.ois.2, addlabels = TRUE,
                       xlab = "Dimensions (= composantes)",
                       ylab = "% d'inertie expliquée")
 fc3
+
+
+############################ Création de beaux graphiques
+### FactoMineR et Factoextra
+
+library(FactoMineR)
+library(factoextra)
+library(ggplot2)
+
+### Calcul des AFC (tous taxons)
+CA_bourd <- CA(bourdons.sp2, graph = F)
+CA_criqu <- CA(criquets.sp2, graph = F)
+CA_ois <- CA(oiseaux.sp2, graph = F)
+
+### Graphiques - Bourdons
+fviz_ca_biplot(
+  CA_bourd,
+  repel = TRUE,
+  col.row = "#1B4F72",
+  col.col = "#C0392B"
+) +
+  xlim(-3,3) +
+  ylim(-2,2) +
+  theme_minimal() +
+  labs(title = "AFC — Sites et Espèces (bourdons)") # Biplot
+
+fviz_ca_col(
+  CA_bourd,
+  repel = TRUE,
+  col.col = "#C0392B"
+) +
+  xlim(-3,3) +
+  ylim(-2,2) +
+  theme_minimal() +
+  labs(title = "AFC — Sites et Espèces (bourdons)") #Espèces seulement
+
+### Graphiques - Oiseaux
+fviz_ca_biplot(
+  CA_ois,
+  repel = TRUE,
+  col.row = "#1B4F72",
+  col.col = "#C0392B"
+) +
+  xlim(-3,3) +
+  ylim(-4,4) +
+  theme_minimal() +
+  labs(title = "AFC — Sites et Espèces (bourdons)") # Biplot (inexploitable)
+
+
+fviz_ca_col(
+  CA_ois,
+  repel = TRUE,
+  select.col = list(contrib = 50) #Selection des 50 espèces les plus contributrices aux axes
+) +
+  xlim(-3,3) +
+  ylim(-4,4) +
+  theme_minimal() +
+  labs(title = "AFC — Sites et Espèces (oiseaux)") #Espèces seulement
+
+### Graphiques - Criquets
+fviz_ca_biplot(
+  CA_criqu,
+  repel = TRUE,
+  col.row = "#1B4F72",
+  col.col = "#C0392B"
+) +
+  theme_minimal() +
+  labs(title = "AFC — Sites et Espèces (criquets)") # Biplot (inexploitable)
+
+
+fviz_ca_col(
+  CA_criqu,
+  repel = TRUE,
+  #select.col = list(contrib = 50) #Selection des 50 espèces les plus contributrices aux axes
+) +
+  theme_minimal() +
+  labs(title = "AFC — Sites et Espèces (bourdons)") #Espèces seulement
