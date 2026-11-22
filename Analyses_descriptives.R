@@ -471,4 +471,54 @@ ggplot() +
 
 ## Richesse spécifique sur gradient altitudinale
 
-### A FAIIIIIIIIIIIIIIIIIIIIIRE
+rich.bourdons <- tibble(elevation = criquets.env2$elevation, S = S.criquets)
+rich.criquets <- tibble(elevation = bourdons.env2$elevation, S = S.bourdons)
+rich.oiseaux <- tibble(elevation = oiseaux.env2$elevation,  S = S.oiseaux)
+# Tableau richesse sépcifique x altitude
+
+plot.rich.bourdons <- ggplot(rich.bourdons, aes(elevation, S)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "gam", colour = "red") +  # Gam pour voir les variations de tendances
+  theme_classic() +
+  labs(x = "Altitude (m)", y = "Richesse spécifique",
+       title = "Richesse spécifique des bourdons le long du gradient altitudinal")
+
+plot.rich.criquets <- ggplot(rich.criquets, aes(elevation, S)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "gam", colour = "red") +  # Gam pour voir les variations de tendances
+  theme_classic() +
+  labs(x = "Altitude (m)", y = "Richesse spécifique",
+       title = "Richesse spécifique des criquets le long du gradient altitudinal")
+
+plot.rich.oiseaux <- ggplot(rich.oiseaux, aes(elevation, S)) +
+  geom_point(alpha = 0.3) +
+  geom_smooth(method = "gam", colour = "red") +  # Gam pour voir les variations de tendances
+  theme_classic() +
+  labs(x = "Altitude (m)", y = "Richesse spécifique",
+       title = "Richesse spécifique des oiseaux le long du gradient altitudinal")
+# Graphique montrant les variations de richesses spécifiques, méthode exploratoire
+
+# Enregistrement des graphiques pour rapport
+ggsave(filename = "plot.rich.bourdons.png",
+       plot     = plot.rich.bourdons,
+       width    = 16,
+       height   = 12,
+       units    = "cm",
+       dpi      = 300,
+       bg       = "white")
+
+ggsave(filename = "plot.rich.criquets.png",
+       plot     = plot.rich.criquets,
+       width    = 16,
+       height   = 12,
+       units    = "cm",
+       dpi      = 300,
+       bg       = "white")
+
+ggsave(filename = "plot.rich.oiseaux.png",
+       plot     = plot.rich.oiseaux,
+       width    = 16,
+       height   = 12,
+       units    = "cm",
+       dpi      = 300,
+       bg       = "white")
