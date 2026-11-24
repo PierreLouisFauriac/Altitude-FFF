@@ -2,7 +2,7 @@
 library(tidyverse)
 library(vegan)
 
-########## CCA ################################################
+########## CCA ##############################################################
 
 ### Criquets ###
 ## CCA
@@ -71,7 +71,8 @@ anova.cca(cca_criquets2, by="axis")
 # Comme prévu CCA1 et CCA2 sont significatifs
 
 ## Grahiques
-sc <- scores(cca_criquets2, display = c("sites", "species", "bp"), scaling = 2)
+sc <- scores(cca_criquets2, choices = c(1,2),
+             display = c("sites", "species", "bp"), scaling = 2)
 
 ggplot() +
   geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey50") +
@@ -82,7 +83,7 @@ ggplot() +
   geom_text(data = as.data.frame(sc$biplot), aes(CCA1, CCA2, label = rownames(sc$biplot)),
             colour = "red", vjust = -0.5) +
   xlim(-3,3) +
-  ylim(-5,5) +
+  ylim(-3,3) +
   theme_bw()
 
 plot(cca_criquets2, scaling = 2)
@@ -161,7 +162,8 @@ anova.cca(cca_bourdons2, by="axis")
 # Comme prévu CCA1 et CCA2 sont significatifs
 
 ## Grahiques
-sc <- scores(cca_bourdons2, display = c("sites", "species", "bp"), scaling = 2)
+sc <- scores(cca_bourdons2, choices = c(1,2),
+             display = c("sites", "species", "bp"), scaling = 2)
 
 ggplot() +
   geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey50") +
@@ -250,7 +252,8 @@ anova.cca(cca_oiseaux2, by="axis")
 # Comme prévu CCA1 et CCA2 sont significatifs
 
 ## Grahiques
-sc <- scores(cca_oiseaux2, display = c("sites", "species", "bp"), scaling = 2)
+sc <- scores(cca_oiseaux2, choices = c(1,2),
+             display = c("sites", "species", "bp"), scaling = 2)
 
 ggplot() +
   geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey50") +
@@ -266,7 +269,8 @@ ggplot() +
 
 plot(cca_oiseaux, scaling = 2)
 
-sc <- scores(cca_oiseaux2, display = c("sites", "species", "bp"), scaling = 2)
+sc <- scores(cca_oiseaux2, choices = c(1,2),
+             display = c("sites", "species", "bp"), scaling = 2)
 
 ggplot() +
   geom_text(data = as.data.frame(sc$species), aes(CCA1, CCA2, label = rownames(sc$species)),
@@ -276,10 +280,8 @@ ggplot() +
   geom_text(data = as.data.frame(sc$biplot), aes(CCA1, CCA2, label = rownames(sc$biplot)),
             colour = "red", vjust = -0.5) +
   xlim(-3,3) +
-  ylim(-5,5) +
+  ylim(-3,3) +
   theme_bw()
-
-plot(cca_oiseaux, scaling = 2)
 
 
 # Conclusion : La structure des communauté d'oiseaux est expliqué à 3% par la
