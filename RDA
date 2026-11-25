@@ -68,12 +68,12 @@ anova(rda.criquetsV2, by = "axis",   permutations = 999)  # axes canoniques
 # Residual 182  0.54820      
 # On peut garder les 2 premières composantes
 
-anova(rda.criquetsV2, by = "term", permutations = 999)  # chaque variable
+anova(rda.criquetsV2, by = "margin", permutations = 999)  # chaque variable
 # Df Variance       F Pr(>F)    
-# SimpsonHabitat   1  0.01291  4.2870  0.001 ***
-# temperature      1  0.07857 26.0865  0.001 ***
-# precipitation    1  0.00957  3.1777  0.005 ** 
-# Residual       182  0.54820           
+# SimpsonHabitat   1  0.00741  2.4615  0.012 *  
+# temperature      1  0.07783 25.8395  0.001 ***
+# precipitation    1  0.00957  3.1777  0.003 ** 
+# Residual       182  0.54820            
 # Toutes les variables sont significatives, la température semble expliqué la
 # majeure partie
 
@@ -133,12 +133,12 @@ anova(rda.bourdonsV2, by = "axis",   permutations = 999)  # axes canoniques
 # Residual 88  0.47934       
 # On peut garder les 2 premières composantes
 
-anova(rda.bourdonsV2, by = "term", permutations = 999)  # chaque variable
+anova(rda.bourdonsV2, by = "margin", permutations = 999)  # chaque variable
 # Df Variance       F Pr(>F)    
-# SimpsonHabitat  1  0.01337  2.4552  0.018 *  
-# temperature     1  0.13021 23.9047  0.001 ***
+# SimpsonHabitat  1  0.00793  1.4551  0.140    
+# temperature     1  0.12763 23.4310  0.001 ***
 # precipitation   1  0.01532  2.8129  0.007 ** 
-# Residual       88  0.47934            
+# Residual       88  0.47934               
 # Toutes les variables sont significatives, la température semble expliqué la
 # majeure partie
 
@@ -198,12 +198,12 @@ anova(rda.oiseauxV2, by = "axis",   permutations = 999)  # axes canoniques
 
 # On garde les 3 premières composantes
 
-anova(rda.oiseauxV2, by = "term", permutations = 999)  # chaque variable
+anova(rda.oiseauxV2, by = "margin", permutations = 999)  # chaque variable
 # Df Variance       F Pr(>F)    
-# SimpsonHabitat    1  0.02174  65.702  0.001 ***
-# temperature       1  0.04455 134.609  0.001 ***
+# SimpsonHabitat    1  0.01498  45.255  0.001 ***
+# temperature       1  0.04463 134.840  0.001 ***
 # precipitation     1  0.00442  13.354  0.001 ***
-# Residual       2309  0.76417            
+# Residual       2309  0.76417             
 # Toutes les variables sont significatives, la température semble expliqué la
 # majeure partie
 
@@ -225,3 +225,5 @@ sp  <- scores(rda.oiseauxV2, display = "species", scaling = 2)[top, ]
 plot(rda.oiseauxV2, scaling = 2, display = c("sites", "bp"),
      main = "RDA - 12 espèces les mieux expliquées")
 text(sp[, 1], sp[, 2], labels = rownames(sp), col = "darkred", cex = 0.75)
+
+
