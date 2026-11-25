@@ -83,7 +83,7 @@ sc <- scores(cca_criquets2, choices = c(1,2),
              display = c("sites", "species", "bp"), scaling = 2)
 
 ggplot() +
-  geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey50", alpha = 0.5) +
+  geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey90", alpha = 0.5) +
   geom_text(data = as.data.frame(sc$species), aes(CCA1, CCA2, label = rownames(sc$species)),
             colour = "darkgreen", size = 3) +
   geom_segment(data = as.data.frame(sc$biplot), aes(x = 0, y = 0, xend = CCA1, yend = CCA2),
@@ -115,7 +115,7 @@ bp    <- as.data.frame(sc$biplot)
 cca_criquet_plot <- ggplot() +
   geom_hline(yintercept = 0, linetype = "dashed", colour = "grey70") +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey70") +
-  geom_point(data = sites, aes(CCA1, CCA2), colour = "grey50", alpha = 0.5) +
+  geom_point(data = sites, aes(CCA1, CCA2), colour = "grey90", alpha = 0.5) +
   geom_text(data = sp, aes(CCA1, CCA2, label = rownames(sp)),
             colour = "darkgreen", size = 3) +
   geom_segment(data = bp, aes(x = 0, y = 0, xend = CCA1, yend = CCA2),
@@ -218,7 +218,7 @@ sc <- scores(cca_bourdons2, choices = c(1,2),
              display = c("sites", "species", "bp"), scaling = 2)
 
 ggplot() +
-  geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey50") +
+  geom_point(data = as.data.frame(sc$sites), aes(CCA1, CCA2), colour = "grey90") +
   geom_text(data = as.data.frame(sc$species), aes(CCA1, CCA2, label = rownames(sc$species)),
             colour = "darkgreen", size = 3) +
   geom_segment(data = as.data.frame(sc$biplot), aes(x = 0, y = 0, xend = CCA1, yend = CCA2),
@@ -228,7 +228,6 @@ ggplot() +
   xlim(-3, 3) +
   ylim(-3, 3) +
   theme_bw()
-# Aide IA
 
 ### Version avec filtrage espèce
 # Part d'inertie totale expliquée par chaque axe contraint
@@ -249,7 +248,7 @@ bp    <- as.data.frame(sc$biplot)
 cca_bourdons_plot <- ggplot() +
   geom_hline(yintercept = 0, linetype = "dashed", colour = "grey70") +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey70") +
-  geom_point(data = sites, aes(CCA1, CCA2), colour = "grey50", alpha = 0.5) +
+  geom_point(data = sites, aes(CCA1, CCA2), colour = "grey90", alpha = 0.5) +
   geom_text(data = sp, aes(CCA1, CCA2, label = rownames(sp)),
             colour = "darkgreen", size = 3) +
   geom_segment(data = bp, aes(x = 0, y = 0, xend = CCA1, yend = CCA2),
@@ -371,7 +370,7 @@ ggplot() +
 ev <- round(100 * cca_oiseaux2$CCA$eig / cca_oiseaux2$tot.chi, 1)
 
 # Nombre d'espèces à afficher
-n_sp <- 12
+n_sp <- 30
 
 # Espèces les mieux ajustées sur les axes 1-2
 gof <- goodness(cca_oiseaux2, choices = 1:2, display = "species")[, 2]
@@ -385,7 +384,7 @@ bp    <- as.data.frame(sc$biplot)
 cca_oiseaux_plot <- ggplot() +
   geom_hline(yintercept = 0, linetype = "dashed", colour = "grey70") +
   geom_vline(xintercept = 0, linetype = "dashed", colour = "grey70") +
-  geom_point(data = sites, aes(CCA1, CCA2), colour = "grey50", alpha = 0.5) +
+  geom_point(data = sites, aes(CCA1, CCA2), colour = "grey90", alpha = 0.5) +
   geom_text(data = sp, aes(CCA1, CCA2, label = rownames(sp)),
             colour = "darkgreen", size = 3) +
   geom_segment(data = bp, aes(x = 0, y = 0, xend = CCA1, yend = CCA2),
