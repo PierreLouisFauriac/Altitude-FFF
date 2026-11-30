@@ -8,6 +8,8 @@
 ########## Packages utilisés ################################################
 library(tidyverse)
 library(patchwork)
+library(ade4)
+library(factoextra)
 
 ########## Données ##########################################################
 ########## Formatage des tableaux ##########################################################
