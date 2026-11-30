@@ -1210,3 +1210,184 @@ ggsave(filename = "ACP_bourdons_cercle_2_3.png",
        units    = "cm",
        dpi      = 300,
        bg       = "white")
+#################AFC###################################################################
+
+#############AFC - Bourdons#################
+afc.bourd.1<-dudi.coa(bourdons.sp2,scannf = F, nf = 3)
+## représentations graphiques :
+fc1 <- fviz_ca(afc.bourd.1,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Bourdons Cantabrie")
+fc1
+# Sites 82 et 92 très éloigné du reste.
+bourdons.sp2["82", ]
+bourdons.sp2["92", ]
+# regroupent 60% de l'effectif de B.P Montanus, espèce rare. Donc artéfact satistique de Chi2
+
+##### Solution 1 : Zoom sur l'AFC
+fc1 <- fviz_ca(afc.bourd.1,col.row = "#3b528b",col.col = "#fde725", xlim = c(-3,2), ylim = c(-3,2),
+               title = "AFC - Bourdons Cantabrie")
+fc1
+
+fc3 <- fviz_screeplot(afc.bourd.1, addlabels = TRUE,
+                      title = "Eboulis des variances de l'AFC (AFC 1)",
+                      xlab = "Dimensions (= composantes)",
+                      ylab = "% d'inertie expliquée")
+fc3
+##### Solution 2 : suppression des sites problématiques
+bourdons.sp3 <- bourdons.sp2[!(rownames(bourdons.sp2) %in% c("82", "92")), ] # AFC sans 82 ET 92
+afc.bourd.2<-dudi.coa(bourdons.sp3,scannf = F, nf = 3)
+fc1 <- fviz_ca(afc.bourd.2,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Bourdons Cantabrie")
+fc1
+
+fc2 <- fviz_ca_row(afc.bourd.2,col.row = "#3b528b",
+                   title = "AFC - Bourdons Cantabrie : sites")
+fc2
+
+fc3 <- fviz_screeplot(afc.bourd.2, addlabels = TRUE,
+                      title = "Eboulis des variances de l'AFC",
+                      xlab = "Dimensions (= composantes)",
+                      ylab = "% d'inertie expliquée")
+fc3
+
+
+
+###AFC - Criquets
+afc.criq<-dudi.coa(criquets.sp2,scannf = F, nf = 3)
+
+fc1 <- fviz_ca(afc.criq,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Criquets Cantabrie")
+fc1
+
+fc2 <- fviz_ca_row(afc.criq,col.row = "#3b528b",
+                   title = "AFC - Criquets Cantabrie : sites")
+fc2
+
+fc3 <- fviz_screeplot(afc.criq, addlabels = TRUE,
+                      title = "Eboulis des variances de l'AFC (AFC 2)",
+                      xlab = "Dimensions (= composantes)",
+                      ylab = "% d'inertie expliquée")
+fc3
+###AFC - Oiseaux
+afc.ois.1<-dudi.coa(oiseaux.sp2,scannf = F, nf = 3)
+
+fc1 <- fviz_ca(afc.ois.1,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Oiseaux Cantabrie")
+fc1
+# 2188 largement éloigné de tout l'échantillon. Avec Larus michaelis associé.
+oiseaux.sp2["2188",]
+# Artefact statistuque lié à la rareté de L. michaelis dans le jeu de données. Pas de fondement écologique réel
+
+##### Solution 1 : Zoom sur l'AFC
+fc1 <- fviz_ca(afc.ois.1,col.row = "#3b528b",col.col = "#fde725", xlim = c(-3,3), ylim = c(-3,4),
+               title = "AFC - Oiseaux")
+fc1
+
+fc2 <- fviz_ca_col(afc.ois.1, col.col = "#fde725", xlim = c(-3,3), ylim = c(-3,4),
+                   title = "AFC - Oiseaux Cantabrie : espèces")
+fc2
+
+fc3 <- fviz_screeplot(afc.ois.1, addlabels = TRUE,
+                      title = "Eboulis des variances de l'AFC (AFC 1)",
+                      xlab = "Dimensions (= composantes)",
+                      ylab = "% d'inertie expliquée")
+fc3
+##### Solution 2 : suppression des sites problématiques
+
+oiseaux.sp3 <- oiseaux.sp2[!(rownames(oiseaux.sp2) %in% c("2188")), ] #AFC sans 2188
+afc.ois.2<-dudi.coa(oiseaux.sp3,scannf = F, nf = 3)
+
+fc1 <- fviz_ca(afc.ois.2,col.row = "#3b528b",col.col = "#fde725",
+               title = "AFC - Oiseaux Cantabrie")
+fc1
+
+fc2 <- fviz_ca_row(afc.ois.2,col.row = "#3b528b",
+                   title = "AFC - Oiseaux Cantabrie : sites")
+fc2
+
+fc3 <- fviz_screeplot(afc.ois.2, addlabels = TRUE,
+                      title = "Eboulis des variances de l'AFC",
+                      xlab = "Dimensions (= composantes)",
+                      ylab = "% d'inertie expliquée")
+fc3
+
+
+############################ Création de beaux graphiques
+### FactoMineR et Factoextra
+
+### Calcul des AFC (tous taxons)
+CA_bourd <- CA(bourdons.sp2, graph = F)
+CA_criqu <- CA(criquets.sp2, graph = F)
+CA_ois <- CA(oiseaux.sp2, graph = F)
+
+### Graphiques - Bourdons
+fviz_ca_biplot(
+  CA_bourd,
+  repel = TRUE,
+  col.row = "#1B4F72",
+  col.col = "#C0392B"
+) +
+  xlim(-3,3) +
+  ylim(-2,2) +
+  theme_minimal() +
+  labs(title = "AFC — Sites et Espèces (bourdons)") # Biplot
+
+fviz_ca_col(
+  CA_bourd,
+  repel = TRUE,
+  col.col = "#C0392B"
+) +
+  xlim(-3,3) +
+  ylim(-2,2) +
+  theme_minimal() +
+  labs(title = "AFC — Espèces (bourdons)") #Espèces seulement
+
+### Graphiques - Oiseaux
+fviz_ca_biplot(
+  CA_ois,
+  repel = TRUE,
+  col.row = "#1B4F72",
+  col.col = "#C0392B"
+) +
+  xlim(-3,3) +
+  ylim(-4,4) +
+  theme_minimal() +
+  labs(title = "AFC — Sites et Espèces (oiseaux)") # Biplot (inexploitable)
+
+
+fviz_ca_col(
+  CA_ois,
+  repel = TRUE,
+) +
+  xlim(-3,3) +
+  ylim(-4,4) +
+  theme_minimal() +
+  labs(title = "AFC — Espèces (oiseaux)") #Espèces seulement
+
+fviz_ca_col(
+  CA_ois,
+  repel = TRUE,
+  select.col = list(contrib = 38) #Selection des 38 espèces les plus contributrices aux axes (1/3 de la communauté)
+) +
+  xlim(-3,3) +
+  ylim(-4,4) +
+  theme_minimal() +
+  labs(title = "AFC — Espèces (oiseaux)") #Espèces seulement
+
+### Graphiques - Criquets
+fviz_ca_biplot(
+  CA_criqu,
+  repel = TRUE,
+  col.row = "#1B4F72",
+  col.col = "#C0392B"
+) +
+  theme_minimal() +
+  labs(title = "AFC — Sites et Espèces (criquets)") # Biplot (inexploitable)
+
+fviz_ca_col(
+  CA_criqu,
+  repel = TRUE,
+  #select.col = list(contrib = 50) #Selection des 50 espèces les plus contributrices aux axes
+) +
+  theme_minimal() +
+  labs(title = "AFC — Espèces (criquets)") #Espèces seulement
