@@ -1799,3 +1799,197 @@ ggsave(filename = "cca_oiseaux_plot.png",
 # Conclusion : La structure des communauté d'oiseaux est expliqué à 3% par la
 # élévation, l'hétérogénéité des habitats et les pricipitation de manière significative
 ###########################RDA#########################################################################
+#### Criquets ####
+
+## 1.
+criquets.sp2.hel <- decostand(criquets.sp2, method = "hellinger")
+criquets.env2.scl   <- as.data.frame(scale(criquets.env2))
+
+## 2.
+rda.criquets <- rda(criquets.sp2.hel ~ ., data = criquets.env2.scl)
+rda.criquets
+# Petite inertie totale (0.6493) et 17.37% expliqué
+summary(rda.criquets)
+
+# Colinéarité entre variables explicatives (VIF > 10 = problème)
+vif.cca(rda.criquets)
+# Ici on supprime donc élévation qui a une valeur de 8.
+
+rda.criquetsV2 <- rda(criquets.sp2.hel ~ SimpsonHabitat + temperature + precipitation, data = criquets.env2.scl)
+rda.criquetsV2
+# Petite inertie totale (0.6493) et 15.57% expliqué
+summary(rda.criquetsV2)
+
+# Part de variance expliquée (R² ajusté = la valeur à rapporter)
+RsquareAdj(rda.criquetsV2)
+# R carré adj est de 0.1417354, cela reste une bonne part expliqué
+
+# Tests par permutation
+anova(rda.criquetsV2, permutations = 999)                 # modèle global
+# La rda explique de manière significative les 15.57 % de l'inertie contrainte
+
+anova(rda.criquetsV2, by = "axis",   permutations = 999)  # axes canoniques
+# Df Variance       F Pr(>F)    
+# RDA1       1  0.08739 29.0138  0.001 ***
+# RDA2       1  0.00961  3.2077  0.007 ** 
+# RDA3       1  0.00406  1.3620  0.169    
+# Residual 182  0.54820      
+# On peut garder les 2 premières composantes
+
+anova(rda.criquetsV2, by = "margin", permutations = 999)  # chaque variable
+# Df Variance       F Pr(>F)    
+# SimpsonHabitat   1  0.00741  2.4615  0.012 *  
+# temperature      1  0.07783 25.8395  0.001 ***
+# precipitation    1  0.00957  3.1777  0.003 ** 
+# Residual       182  0.54820            
+# Toutes les variables sont significatives, la température semble expliqué la
+# majeure partie
+
+## 3.
+ev.criquets <- round(100 * rda.criquetsV2$CCA$eig / rda.criquetsV2$tot.chi, 1)
+
+plot(rda.criquetsV2, scaling = 2, type = "n",
+     xlab = paste0("RDA1 (", ev.criquets[1], " %)"),
+     ylab = paste0("RDA2 (", ev.criquets[2], " %)"),
+     main = "RDA - criquets (Hellinger, scaling 2)")
+points(rda.criquetsV2, display = "sites", scaling = 2, pch = 19, col = "grey50")
+text(rda.criquetsV2,   display = "species", scaling = 2, col = "darkred", cex = 0.7)
+text(rda.criquetsV2,   display = "bp",      scaling = 2, col = "navy",    cex = 0.9)
+
+# Version plus lisible : n'afficher que les espèces les mieux ajustées
+gof <- goodness(rda.criquetsV2, choices = 1:2, display = "species")[, 2]
+top <- names(sort(gof, decreasing = TRUE))[1:12]
+sp  <- scores(rda.criquetsV2, display = "species", scaling = 2)[top, ]
+plot(rda.criquetsV2, scaling = 2, display = c("sites", "bp"),
+     main = "RDA - 12 espèces les mieux expliquées")
+text(sp[, 1], sp[, 2], labels = rownames(sp), col = "darkred", cex = 0.75)
+
+#### bourdons ####
+
+## 1.
+bourdons.sp2.hel <- decostand(bourdons.sp2, method = "hellinger")
+bourdons.env2.scl   <- as.data.frame(scale(bourdons.env2))
+
+## 2.
+rda.bourdons <- rda(bourdons.sp2.hel ~ ., data = bourdons.env2.scl)
+rda.bourdons
+# Petite inertie totale (0.6382) et 25.76% expliqué
+summary(rda.bourdons)
+
+# Colinéarité entre variables explicatives (VIF > 10 = problème)
+vif.cca(rda.bourdons)
+# Ici on supprime donc élévation qui a une valeur de 82.
+
+rda.bourdonsV2 <- rda(bourdons.sp2.hel ~ SimpsonHabitat + temperature + precipitation, data = bourdons.env2.scl)
+rda.bourdonsV2
+# Petite inertie totale (0.6382) et 24.90% expliqué
+summary(rda.bourdonsV2)
+
+# Part de variance expliquée (R² ajusté = la valeur à rapporter)
+RsquareAdj(rda.bourdonsV2)
+# R carré adj est de 0.2233694, cela reste une bonne part expliqué
+
+# Tests par permutation
+anova(rda.bourdonsV2, permutations = 999)                 # modèle global
+# La rda explique de manière significative les 24.90 % de l'inertie contrainte
+
+anova(rda.bourdonsV2, by = "axis",   permutations = 999)  # axes canoniques
+# Df Variance       F Pr(>F)    
+# RDA1      1  0.13964 25.6360  0.001 ***
+# RDA2      1  0.01184  2.1979  0.039 *  
+# RDA3      1  0.00743  1.3946  0.149    
+# Residual 88  0.47934       
+# On peut garder les 2 premières composantes
+
+anova(rda.bourdonsV2, by = "margin", permutations = 999)  # chaque variable
+# Df Variance       F Pr(>F)    
+# SimpsonHabitat  1  0.00793  1.4551  0.140    
+# temperature     1  0.12763 23.4310  0.001 ***
+# precipitation   1  0.01532  2.8129  0.007 ** 
+# Residual       88  0.47934               
+# Toutes les variables sont significatives, la température semble expliqué la
+# majeure partie
+
+## 3.
+ev.bourdons <- round(100 * rda.bourdonsV2$CCA$eig / rda.bourdonsV2$tot.chi, 1)
+
+plot(rda.bourdonsV2, scaling = 2, type = "n",
+     xlab = paste0("RDA1 (", ev.bourdons[1], " %)"),
+     ylab = paste0("RDA2 (", ev.bourdons[2], " %)"),
+     main = "RDA - bourdons (Hellinger, scaling 2)")
+points(rda.bourdonsV2, display = "sites", scaling = 2, pch = 19, col = "grey50")
+text(rda.bourdonsV2,   display = "species", scaling = 2, col = "darkred", cex = 0.7)
+text(rda.bourdonsV2,   display = "bp",      scaling = 2, col = "navy",    cex = 0.9)
+
+# Version plus lisible : n'afficher que les espèces les mieux ajustées
+gof <- goodness(rda.bourdonsV2, choices = 1:2, display = "species")[, 2]
+top <- names(sort(gof, decreasing = TRUE))[1:12]
+sp  <- scores(rda.bourdonsV2, display = "species", scaling = 2)[top, ]
+plot(rda.bourdonsV2, scaling = 2, display = c("sites", "bp"),
+     main = "RDA - 12 espèces les mieux expliquées")
+text(sp[, 1], sp[, 2], labels = rownames(sp), col = "darkred", cex = 0.75)
+
+#### oiseaux ####
+
+## 1.
+oiseaux.sp2.hel <- decostand(oiseaux.sp2, method = "hellinger")
+oiseaux.env2.scl   <- as.data.frame(scale(oiseaux.env2))
+
+## 2.
+rda.oiseaux <- rda(oiseaux.sp2.hel ~ ., data = oiseaux.env2.scl)
+rda.oiseaux
+# Petite inertie totale (0.83488) et 9.31% expliqué
+summary(rda.oiseaux)
+
+# Colinéarité entre variables explicatives (VIF > 10 = problème)
+vif.cca(rda.oiseaux)
+# Ici on supprime donc élévation qui a une valeur de 9.
+
+rda.oiseauxV2 <- rda(oiseaux.sp2.hel ~ SimpsonHabitat + temperature + precipitation, data = oiseaux.env2.scl)
+rda.oiseauxV2
+# Petite inertie totale (0.83488) et 8.47% expliqué
+summary(rda.oiseauxV2)
+
+# Part de variance expliquée (R² ajusté = la valeur à rapporter)
+RsquareAdj(rda.oiseauxV2)
+# R carré adj est de 0.08350893, cela reste une bonne part expliqué
+
+# Tests par permutation
+anova(rda.oiseauxV2, permutations = 999)                 # modèle global
+# La rda explique de manière significative les 8.47 % de l'inertie contrainte
+# Df Variance        F Pr(>F)    
+# RDA1        1  0.05926 179.0520  0.001 ***
+# RDA2        1  0.01000  30.2152  0.001 ***
+# RDA3        1  0.00146   4.4148  0.001 ***
+# Residual 2309  0.76417   
+anova(rda.oiseauxV2, by = "axis",   permutations = 999)  # axes canoniques
+
+# On garde les 3 premières composantes
+
+anova(rda.oiseauxV2, by = "margin", permutations = 999)  # chaque variable
+# Df Variance       F Pr(>F)    
+# SimpsonHabitat    1  0.01498  45.255  0.001 ***
+# temperature       1  0.04463 134.840  0.001 ***
+# precipitation     1  0.00442  13.354  0.001 ***
+# Residual       2309  0.76417             
+# Toutes les variables sont significatives, la température semble expliqué la
+# majeure partie
+
+## 3.
+ev.oiseaux <- round(100 * rda.oiseauxV2$CCA$eig / rda.oiseauxV2$tot.chi, 1)
+
+plot(rda.oiseauxV2, scaling = 2, type = "n",
+     xlab = paste0("RDA1 (", ev.oiseaux[1], " %)"),
+     ylab = paste0("RDA2 (", ev.oiseaux[2], " %)"),
+     main = "RDA - oiseaux (Hellinger, scaling 2)")
+points(rda.oiseauxV2, display = "sites", scaling = 2, pch = 19, col = "grey50")
+text(rda.oiseauxV2,   display = "species", scaling = 2, col = "darkred", cex = 0.7)
+text(rda.oiseauxV2,   display = "bp",      scaling = 2, col = "navy",    cex = 0.9)
+
+# Version plus lisible : n'afficher que les espèces les mieux ajustées
+gof <- goodness(rda.oiseauxV2, choices = 1:2, display = "species")[, 2]
+top <- names(sort(gof, decreasing = TRUE))[1:12]
+sp  <- scores(rda.oiseauxV2, display = "species", scaling = 2)[top, ]
+plot(rda.oiseauxV2, scaling = 2, display = c("sites", "bp"),
+     main = "RDA - 12 espèces les mieux expliquées")
+text(sp[, 1], sp[, 2], labels = rownames(sp), col = "darkred", cex = 0.75)
