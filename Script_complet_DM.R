@@ -10,6 +10,8 @@ library(tidyverse)
 library(patchwork)
 library(ade4)
 library(factoextra)
+library(FactoMineR)
+library(ggplot2)
 
 ########## Données ##########################################################
 ########## Formatage des tableaux ##########################################################
