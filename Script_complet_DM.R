@@ -12,6 +12,7 @@ library(ade4)
 library(factoextra)
 library(FactoMineR)
 library(ggplot2)
+library(vegan)
 
 ########## Données ##########################################################
 ########## Formatage des tableaux ##########################################################
