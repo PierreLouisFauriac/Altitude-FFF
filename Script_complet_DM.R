@@ -1071,3 +1071,142 @@ figure_reponses <- wrap_plots(liste_plots, ncol = 4) &
 ggsave("figure_reponses_especes_A4.png", figure_reponses,
        width = 29.7, height = 17, units = "cm", dpi = 300, bg = "white")
 ######### Analyses multivariées #############################################
+########ACP#######################################################
+### Criquets ###
+## données
+str(criquets.env2)
+
+# ACP orthopteres
+acp_orthos <- dudi.pca(criquets.env2, scannf = F, nf = 3)
+
+# Composantes
+acp_orthos_scr <- fviz_screeplot(acp_orthos, title = "Eboulis des valeurs propres de l'ACP", ylab = "% Inertie expliquée")
+acp_orthos_scr
+# Il faut prendre les domensions 1 (50%) et 2 (24%) et 3 (24%)
+
+# Cercles de corrélation pour les 3 plans
+acp_orthos_corcircle_1_2 <- fviz_pca_var(acp_orthos, axes = c(1, 2),
+                                         title = "Variables - ACP sur variables environnementales (axes 1-2)",
+                                         repel = TRUE)
+
+acp_orthos_corcircle_1_3 <- fviz_pca_var(acp_orthos, axes = c(1, 3),
+                                         title = "Variables - ACP sur variables environnementales (axes 1-3)",
+                                         repel = TRUE)
+
+acp_orthos_corcircle_2_3 <- fviz_pca_var(acp_orthos, axes = c(2, 3),
+                                         title = "Variables - ACP sur variables environnementales (axes 2-3)",
+                                         repel = TRUE)
+
+acp_orthos_corcircle_1_2 # Oppose complètement élévation et température sur la dimension 1
+# Oppose précipitation et SimpsonHabitat sur la dimlension 2
+
+acp_orthos_corcircle_1_3 # Oppose complètement élévation et température sur la dimension 3
+# Associe précipitation et SimpsonHabitat sur la dimension 3
+acp_orthos_corcircle_2_3 # Rien de particulier
+
+# Conclusion : c'est surtout l'élévation et la température qui sont opposés
+
+### Bourdons
+## Données
+str(bourdons.env2)
+
+# ACP bourdons
+acp_bourdons <- dudi.pca(bourdons.env2, scannf = FALSE, nf = 3)
+
+# Éboulis
+acp_bourdons_scr <- fviz_screeplot(acp_bourdons,
+                                   title = "Éboulis des valeurs propres de l'ACP (bourdons)",
+                                   ylab = "% Inertie expliquée")
+acp_bourdons_scr
+
+# Cercles de corrélation pour les 3 plans
+acp_bourdons_corcircle_1_2 <- fviz_pca_var(acp_bourdons, axes = c(1, 2),
+                                           title = "Variables - ACP sur variables environnementales, bourdons (axes 1-2)",
+                                           repel = TRUE)
+
+acp_bourdons_corcircle_1_3 <- fviz_pca_var(acp_bourdons, axes = c(1, 3),
+                                           title = "Variables - ACP sur variables environnementales, bourdons (axes 1-3)",
+                                           repel = TRUE)
+
+acp_bourdons_corcircle_2_3 <- fviz_pca_var(acp_bourdons, axes = c(2, 3),
+                                           title = "Variables - ACP sur variables environnementales, bourdons (axes 2-3)",
+                                           repel = TRUE)
+
+acp_bourdons_corcircle_1_2
+acp_bourdons_corcircle_1_3
+acp_bourdons_corcircle_2_3
+
+# même conclusion
+
+### Oiseaux
+## Données
+str(oiseaux.env2)
+
+# ACP oiseaux
+acp_oiseaux <- dudi.pca(oiseaux.env2, scannf = FALSE, nf = 3)
+
+# Éboulis
+acp_oiseaux_scr <- fviz_screeplot(acp_oiseaux,
+                                  title = "Éboulis des valeurs propres de l'ACP (oiseaux)",
+                                  ylab = "% Inertie expliquée")
+acp_oiseaux_scr
+
+# Cercles de corrélation pour les 3 plans
+acp_oiseaux_corcircle_1_2 <- fviz_pca_var(acp_oiseaux, axes = c(1, 2),
+                                          title = "Variables - ACP sur variables environnementales, oiseaux (axes 1-2)",
+                                          repel = TRUE)
+
+acp_oiseaux_corcircle_1_3 <- fviz_pca_var(acp_oiseaux, axes = c(1, 3),
+                                          title = "Variables - ACP sur variables environnementales, oiseaux (axes 1-3)",
+                                          repel = TRUE)
+
+acp_oiseaux_corcircle_2_3 <- fviz_pca_var(acp_oiseaux, axes = c(2, 3),
+                                          title = "Variables - ACP sur variables environnementales, oiseaux (axes 2-3)",
+                                          repel = TRUE)
+
+acp_oiseaux_corcircle_1_2
+acp_oiseaux_corcircle_1_3
+acp_oiseaux_corcircle_2_3
+
+# Même conclusion
+
+#' Conclusion générale : pour les 3 communautés les conclusion sont les mêmes, soit l'élévation et la
+#' température sont anti-corrélé. Plus l'élévation augmente plus la température diminue. Il n'y a pas
+#' de lien claire entre precipitation et l'indice de Simpson des habitats, ces dernier ne sont absolument
+#' pas corrélé aux température et élévation. Il faudra donc choisir entre température et élévation pour
+#' les analyses pour éviter la colinéarité des variables. L'altitude étant un proxy de la température, et
+#' la température étant le réel facteur abiotique influençant les conditions de vie des individus
+#' c'est la température qui doit être utilisé.
+
+fig1 <- acp_bourdons_corcircle_1_2 +
+  labs(title = NULL)
+
+ggsave(filename = "ACP_bourdons_cercle_1_2.png",
+       plot     = fig,
+       width    = 16,
+       height   = 12,
+       units    = "cm",
+       dpi      = 300,
+       bg       = "white")
+
+fig2 <- acp_bourdons_corcircle_1_3 +
+  labs(title = NULL)
+
+ggsave(filename = "ACP_bourdons_cercle_1_3.png",
+       plot     = fig2,
+       width    = 16,
+       height   = 12,
+       units    = "cm",
+       dpi      = 300,
+       bg       = "white")
+
+fig3 <- acp_bourdons_corcircle_2_3 +
+  labs(title = NULL)
+
+ggsave(filename = "ACP_bourdons_cercle_2_3.png",
+       plot     = fig3,
+       width    = 16,
+       height   = 12,
+       units    = "cm",
+       dpi      = 300,
+       bg       = "white")
